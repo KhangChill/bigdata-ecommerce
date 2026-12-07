@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Spark / Hadoop local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+.spark*
+hadoop.dll
+winutils.exe
+
+# Generated data (tái tạo bằng generator; không commit dữ liệu lớn)
+data/raw/
+data/processed/
+data/analytics/
+data/quarantine/
+data/quality/
+*.parquet
+*.crc
+_SUCCESS
+
+# Generated outputs
+outputs/logs/
+outputs/benchmark/
+outputs/figures/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# All generated demo datasets
+data/demo_*/
+
+# Generated quality reports
+data/**/quality/
+data/**/quarantine/
+
+# Generated Spark outputs
+data/**/processed/
+data/**/analytics/

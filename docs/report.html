@@ -1,0 +1,2282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo đồ án - Nhập môn Dữ liệu lớn</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 18mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 11pt; line-height: 1.45; color: #111; margin: 0;
+}
+h1 { font-size: 20pt; text-align: center; margin: 12pt 0 6pt; line-height: 1.25; }
+h2 { font-size: 15pt; margin: 16pt 0 7pt; border-bottom: 1px solid #888; padding-bottom: 3pt; page-break-after: avoid; }
+h2.chapter, h2.frontmatter { page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 12pt 0 5pt; page-break-after: avoid; }
+h4 { font-size: 11.5pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; }
+ul, ol { margin: 4pt 0 7pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 7pt 0 9pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #777; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+th { background: #eeeeee; font-weight: bold; }
+tbody tr:nth-child(even) td { background: #fafafa; }
+img { max-width: 100%; height: auto; display: block; margin: 8pt auto 3pt; page-break-inside: avoid; }
+em { color: #333; }
+code { font-family: "Consolas", "Courier New", monospace; font-size: 8.5pt; background: #f3f3f3; padding: 0 2pt; }
+pre { font-family: "Consolas", "Courier New", monospace; font-size: 8.2pt; line-height: 1.35; background: #f5f5f5; border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+blockquote { border-left: 3pt solid #999; margin: 6pt 0; padding: 3pt 8pt; color: #333; background: #fafafa; }
+hr { border: 0; border-top: 1px solid #bbb; margin: 12pt 0; }
+a { color: #0645ad; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>BÁO CÁO ĐỒ ÁN HỌC PHẦN</h1>
+<h2>NHẬP MÔN DỮ LIỆU LỚN</h2>
+<p><strong>Tên đề tài:</strong> Xây dựng quy trình xử lý và tổng hợp dữ liệu giao dịch thương mại điện tử bằng Apache Spark</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Thông tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Học phần</td>
+<td>Nhập môn Dữ liệu lớn</td>
+</tr>
+<tr>
+<td>Lớp</td>
+<td>DCT123C5</td>
+</tr>
+<tr>
+<td>Sinh viên thực hiện</td>
+<td>Chiêu Bảo Khang</td>
+</tr>
+<tr>
+<td>Mã số sinh viên</td>
+<td>3123411139</td>
+</tr>
+<tr>
+<td>Giảng viên hướng dẫn</td>
+<td>Vũ Ngọc Thanh Sang</td>
+</tr>
+<tr>
+<td>Hình thức</td>
+<td>Đồ án cá nhân (01 thành viên)</td>
+</tr>
+<tr>
+<td>Ngày hoàn thành</td>
+<td>25/11/2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bảng phân công thực hiện</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thành viên</th>
+<th>MSSV</th>
+<th>Vai trò</th>
+<th>Nội dung phụ trách</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chiêu Bảo Khang</td>
+<td>3123411139</td>
+<td>Thành viên duy nhất</td>
+<td>Thiết kế, cài đặt, kiểm thử, đo hiệu năng, viết báo cáo và chuẩn bị minh chứng</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tuyên bố trung thực học thuật</strong></p>
+<p>Em cam kết báo cáo được viết dựa trên mã nguồn, log, báo cáo chất lượng, kết quả benchmark và các tệp dữ liệu thực tế của project. Các số liệu định lượng trong báo cáo được lấy từ artifact tương ứng, không được tạo bằng tay hoặc suy đoán. Các phần có sử dụng công cụ AI hỗ trợ được khai báo tại Phụ lục D. Em chịu trách nhiệm đọc, kiểm tra, chạy lại và giải thích được toàn bộ nội dung trước khi nộp.</p>
+<hr>
+<h2 class="frontmatter">MỤC LỤC</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">STT</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Giới thiệu</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Cơ sở lý thuyết và công nghệ liên quan</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Dữ liệu và yêu cầu</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Thiết kế hệ thống</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Cài đặt và triển khai</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Thực nghiệm và đánh giá</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Kết quả demo</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Thảo luận</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Kết luận</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Tài liệu tham khảo</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Phụ lục A. Hướng dẫn tái lập</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Phụ lục B. Schema dữ liệu nguồn</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Phụ lục C. Data contract và ví dụ đầu ra</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Phụ lục D. Khai báo sử dụng công cụ AI</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td>Phụ lục E. Bảng phân công và đóng góp</td>
+</tr>
+</tbody>
+</table>
+<h2 class="frontmatter">DANH MỤC TỪ VIẾT TẮT</h2>
+<table>
+<thead>
+<tr>
+<th>Từ viết tắt</th>
+<th>Diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AQE</td>
+<td>Adaptive Query Execution</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Comma-Separated Values</td>
+</tr>
+<tr>
+<td>ERD</td>
+<td>Entity Relationship Diagram</td>
+</tr>
+<tr>
+<td>FK</td>
+<td>Foreign Key</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>JavaScript Object Notation</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>Key Performance Indicator</td>
+</tr>
+<tr>
+<td>PII</td>
+<td>Personally Identifiable Information</td>
+</tr>
+<tr>
+<td>PySpark</td>
+<td>Python API của Apache Spark</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Random Access Memory</td>
+</tr>
+<tr>
+<td>Spark SQL</td>
+<td>Module xử lý dữ liệu có cấu trúc của Spark</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>Coordinated Universal Time</td>
+</tr>
+<tr>
+<td>VND</td>
+<td>Việt Nam Đồng</td>
+</tr>
+</tbody>
+</table>
+<h2 class="frontmatter">DANH MỤC HÌNH VẼ</h2>
+<ul>
+<li>Hình 3.1. ERD của bốn bảng dữ liệu nguồn.</li>
+<li>Hình 4.1. Kiến trúc tổng thể của pipeline.</li>
+<li>Hình 4.2. Luồng dữ liệu chi tiết từ raw đến output và đối soát.</li>
+<li>Hình 6.1. Thời gian xử lý theo quy mô đơn hàng.</li>
+<li>Hình 6.2. Throughput xử lý theo quy mô đơn hàng.</li>
+<li>Hình 6.3. Phân rã thời gian xử lý theo pha.</li>
+<li>Hình 6.4. So sánh số shuffle partition ở mức 100.000 đơn.</li>
+</ul>
+<h2 class="frontmatter">DANH MỤC BẢNG BIỂU</h2>
+<ul>
+<li>Bảng 3.1. Schema bảng <code>customers</code>.</li>
+<li>Bảng 3.2. Schema bảng <code>products</code>.</li>
+<li>Bảng 3.3. Schema bảng <code>orders</code>.</li>
+<li>Bảng 3.4. Schema bảng <code>order_items</code>.</li>
+<li>Bảng 3.5. Quy mô dữ liệu raw thực tế.</li>
+<li>Bảng 3.6. Data contract của các đầu ra chính.</li>
+<li>Bảng 4.1. Lựa chọn công nghệ và lý do.</li>
+<li>Bảng 5.1. Môi trường chạy đã kiểm chứng.</li>
+<li>Bảng 5.2. Cấu trúc module mã nguồn.</li>
+<li>Bảng 5.3. Phân bố 30 kiểm thử tự động.</li>
+<li>Bảng 6.1. Kết quả hiệu năng theo quy mô.</li>
+<li>Bảng 6.2. Kích thước đầu ra và chất lượng.</li>
+<li>Bảng 6.3. Số dòng raw, số dòng bị loại và số dòng fact.</li>
+<li>Bảng 6.4. Thời gian trung vị theo pha.</li>
+<li>Bảng 6.5. Sweep shuffle partition ở 100.000 đơn.</li>
+<li>Bảng 7.1. Ví dụ một dòng fact thực tế.</li>
+<li>Bảng 7.2. Mười lăm kiểm tra đối soát.</li>
+<li>Bảng 9.1. Đối chiếu mục tiêu và kết quả.</li>
+</ul>
+<hr>
+<h2 class="frontmatter">TÓM TẮT</h2>
+<p>Đồ án xây dựng một quy trình xử lý dữ liệu giao dịch thương mại điện tử theo lô bằng Apache Spark 4.3.0 và PySpark, tập trung vào giai đoạn Storage → Processing. Dữ liệu đầu vào gồm bốn bảng <code>customers</code>, <code>products</code>, <code>orders</code> và <code>order_items</code> ở định dạng CSV và JSON Lines, được sinh có kiểm soát với các lỗi về null, trùng khóa, khóa ngoại mồ côi, giá trị không hợp lệ, timestamp sai và JSON hỏng. Pipeline đọc dữ liệu bằng schema tường minh, chuẩn hóa và làm sạch, cách ly bản ghi lỗi, kiểm tra khóa ngoại, loại trùng theo khóa chính, JOIN, tính các trường doanh thu và tổng hợp thành các bảng <code>fact_order_lines</code>, <code>daily_sales</code>, <code>monthly_category_sales</code>. Kết quả được ghi dạng Parquet, fact phân vùng theo <code>order_month</code>, kèm báo cáo chất lượng, báo cáo đối soát và quarantine. Thực nghiệm trên 100.000, 500.000 và 1.000.000 đơn cho thấy pipeline chạy thành công với 15/15 kiểm tra đối soát, tỷ lệ loại 7,30–7,44% và thời gian xử lý trung vị lần lượt 45,3 s, 102,0 s và 169,3 s (1M: một lần đo) trên máy local 8 CPU. Bộ 30 kiểm thử tự động đều đạt. Báo cáo cũng nêu rõ giới hạn: dữ liệu mô phỏng, xử lý theo lô, chạy local, không có dashboard/API/streaming và chưa đại diện cho cụm phân tán.</p>
+<p><strong>Từ khóa:</strong> Apache Spark, PySpark, xử lý dữ liệu lớn, chất lượng dữ liệu, Parquet, thương mại điện tử, batch processing.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 1. GIỚI THIỆU</h2>
+<h3>1.1. Bối cảnh</h3>
+<p>Các hệ thống thương mại điện tử phát sinh dữ liệu giao dịch từ nhiều nguồn: thông tin khách hàng, danh mục sản phẩm, đơn hàng và từng dòng hàng trong đơn. Dữ liệu này thường có khối lượng lớn, nhiều định dạng, thiếu nhất quán và có lỗi do nhập liệu, đồng bộ hoặc truyền tệp. Nếu chỉ xử lý bằng công cụ truyền thống trên một tệp, việc kiểm tra chất lượng, JOIN nhiều bảng, tính doanh thu và tổng hợp theo ngày/tháng sẽ khó bảo đảm tính tái lập và khó mở rộng khi quy mô tăng.</p>
+<p>Apache Spark là một engine xử lý dữ liệu phân tán, cung cấp DataFrame API, Spark SQL, khả năng thực thi song song và tối ưu hóa truy vấn. Spark phù hợp với bài toán biến đổi dữ liệu theo lô, đặc biệt khi dữ liệu đầu vào gồm nhiều bảng và cần nhiều bước làm sạch, JOIN, tổng hợp trước khi phục vụ phân tích [1], [6]. Trong phạm vi đồ án, Spark được dùng ở chế độ <code>local[*]</code> trên một máy Windows, không phải một cụm phân tán nhiều node.</p>
+<h3>1.2. Bài toán và câu hỏi kỹ thuật</h3>
+<p>Bài toán của đồ án là xây dựng một quy trình xử lý dữ liệu giao dịch thương mại điện tử từ dữ liệu thô đến dữ liệu đã làm sạch, đã tổng hợp và có thể kiểm chứng. Đầu vào là bốn bảng raw; đầu ra là bảng fact ở mức dòng hàng, hai bảng tổng hợp theo ngày và theo tháng/ngành hàng, cùng vùng quarantine cho bản ghi lỗi và các báo cáo chất lượng.</p>
+<p>Các câu hỏi kỹ thuật chính:</p>
+<ol>
+<li>Làm thế nào đọc dữ liệu CSV/JSON an toàn mà không phụ thuộc vào suy luận kiểu dữ liệu tự động?</li>
+<li>Làm thế nào phát hiện, phân loại và cách ly bản ghi lỗi mà không làm dừng toàn bộ job?</li>
+<li>Làm thế nào loại trùng theo khóa chính và kiểm tra khóa ngoại trước khi JOIN?</li>
+<li>Làm thế nào tính đúng doanh thu khi chỉ một số trạng thái đơn hàng được tính?</li>
+<li>Làm thế nào lưu dữ liệu đầu ra hiệu quả và đối soát được sau khi ghi?</li>
+<li>Làm thế nào đo hiệu năng theo nhiều quy mô và giải thích kết quả một cách trung thực?</li>
+</ol>
+<h3>1.3. Mục tiêu</h3>
+<p>Mục tiêu của đồ án:</p>
+<ul>
+<li>Xây dựng pipeline batch bằng PySpark, chạy end-to-end từ raw đến processed/analytics.</li>
+<li>Thiết kế schema tường minh và quy trình làm sạch có thể giải thích, có quarantine.</li>
+<li>Kiểm tra khóa ngoại, loại trùng, tính trường dẫn xuất và tổng hợp KPI.</li>
+<li>Ghi kết quả dạng Parquet, phân vùng hợp lý, kèm báo cáo chất lượng và đối soát.</li>
+<li>Kiểm thử tự động các quy tắc quan trọng và chạy benchmark 100k/500k/1M đơn.</li>
+<li>Viết báo cáo có số liệu truy vết được, nêu rõ giới hạn của môi trường local.</li>
+</ul>
+<h3>1.4. Phạm vi và ranh giới</h3>
+<p>Đồ án tập trung vào giai đoạn <strong>Storage → Processing</strong>:</p>
+<ul>
+<li><strong>Bắt đầu:</strong> dữ liệu raw đã tồn tại trong <code>data/raw</code> (hoặc thư mục raw của từng run benchmark), gồm bốn bảng và tệp manifest.</li>
+<li><strong>Kết thúc:</strong> dữ liệu đã làm sạch trong <code>data/processed</code>, dữ liệu tổng hợp trong <code>data/analytics</code>, bản ghi lỗi trong <code>data/quarantine</code> và các báo cáo trong <code>data/quality</code>.</li>
+<li><strong>Quan hệ với giai đoạn trước:</strong> không thực hiện thu thập dữ liệu từ hệ thống thật, không dùng Kafka; dữ liệu được sinh mô phỏng và ghi thành tệp.</li>
+<li><strong>Quan hệ với giai đoạn sau:</strong> đầu ra Parquet có thể được dùng cho Analytics/Presentation hoặc dashboard, nhưng đồ án không triển khai dashboard/API.</li>
+</ul>
+<p>Các phần <strong>không nằm trong phạm vi</strong>: streaming, cụm Hadoop/HDFS, Docker/Kubernetes, mô hình machine learning, dữ liệu thương mại điện tử thật và giao diện người dùng.</p>
+<h3>1.5. Đóng góp chính</h3>
+<ul>
+<li>Pipeline PySpark có cấu trúc module, schema tường minh, quarantine và quality gate.</li>
+<li>Quy tắc doanh thu rõ ràng: fact giữ mọi trạng thái hợp lệ, nhưng chỉ <code>PAID</code>, <code>SHIPPED</code>, <code>DELIVERED</code> được tính vào KPI.</li>
+<li>Bộ 30 kiểm thử tự động, gồm 2 kiểm thử pipeline end-to-end.</li>
+<li>Benchmark thật ở 100k, 500k và 1M đơn, kèm log, CSV/JSON, biểu đồ và phân tích outlier.</li>
+<li>Bộ tài liệu kiến trúc, đối chiếu yêu cầu, benchmark và minh chứng để tái lập.</li>
+</ul>
+<h3>1.6. Cấu trúc báo cáo</h3>
+<p>Báo cáo gồm 9 chương. Chương 1 giới thiệu bài toán và phạm vi. Chương 2 trình bày cơ sở lý thuyết và công nghệ. Chương 3 mô tả dữ liệu, schema và yêu cầu. Chương 4 trình bày thiết kế kiến trúc, luồng dữ liệu và các quyết định kỹ thuật. Chương 5 mô tả cài đặt, môi trường, kiểm thử và cách chạy. Chương 6 trình bày thực nghiệm và đánh giá. Chương 7 trình bày kết quả demo. Chương 8 thảo luận điểm mạnh, hạn chế và bài học. Chương 9 kết luận. Phần cuối là tài liệu tham khảo và các phụ lục.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ LIÊN QUAN</h2>
+<h3>2.1. Dữ liệu lớn và các đặc trưng liên quan</h3>
+<p>Dữ liệu lớn thường được mô tả bằng các đặc trưng như Volume, Variety, Velocity, Veracity và Value. Trong phạm vi đồ án, ba đặc trưng được thể hiện rõ nhất là:</p>
+<ul>
+<li><strong>Volume:</strong> dữ liệu thử nghiệm có hàng trăm nghìn đến hàng triệu đơn, với hàng triệu dòng fact và dung lượng raw từ 45,7 MB đến 456,7 MB. Đây chưa phải quy mô petabyte, nhưng đủ để cho thấy xử lý thủ công trên tệp đơn lẻ không còn phù hợp.</li>
+<li><strong>Variety:</strong> dữ liệu đến từ bốn bảng, hai định dạng (CSV và JSON Lines), nhiều kiểu trường (khóa, thời gian, số tiền, phân loại) và có quan hệ khóa ngoại.</li>
+<li><strong>Veracity:</strong> dữ liệu được sinh có chủ đích lỗi: null, trùng khóa, orphan, giá trị ngoài miền, timestamp sai và JSON hỏng. Tỷ lệ loại thực tế khoảng 7,30–7,44%.</li>
+</ul>
+<p>Đồ án <strong>không tuyên bố</strong> đặc trưng Velocity hoặc xử lý streaming. Dữ liệu được sinh theo lô, thời gian sinh được đo riêng và không đại diện cho tốc độ phát sinh giao dịch thời gian thực. Đây là giới hạn cần nêu rõ để tránh mô tả sai bản chất hệ thống.</p>
+<h3>2.2. Apache Spark và PySpark</h3>
+<p>Apache Spark là engine xử lý dữ liệu phân tán, hỗ trợ batch, SQL, streaming và machine learning. Trong đồ án, Spark được dùng chủ yếu qua DataFrame API và Spark SQL. Một chương trình Spark gồm driver tạo <code>SparkSession</code>, chia dữ liệu thành các partition và thực thi các phép biến đổi song song trên các executor. Trên môi trường local, driver và executor chạy trong cùng tiến trình/máy, nhưng mô hình lập trình vẫn giữ các khái niệm partition, shuffle và lazy evaluation [1], [2].</p>
+<p>PySpark là API Python của Spark, cho phép viết pipeline bằng Python và tận dụng các hàm <code>pyspark.sql.functions</code>. PySpark phù hợp với đồ án vì mã nguồn dễ đọc, dễ kiểm thử và tích hợp với hệ sinh thái Python [2].</p>
+<h3>2.3. DataFrame, lazy evaluation và shuffle</h3>
+<p>DataFrame là tập dữ liệu có schema, được biểu diễn theo dạng bảng và tối ưu hóa bởi Catalyst optimizer. Các phép biến đổi như <code>select</code>, <code>filter</code>, <code>withColumn</code>, <code>join</code>, <code>groupBy</code> là lazy: Spark ghi nhận kế hoạch thực thi nhưng chưa chạy ngay. Khi gặp action như <code>count</code>, <code>show</code>, <code>write</code>, Spark mới thực thi.</p>
+<p>Các phép JOIN và <code>groupBy</code> thường gây shuffle, tức là trao đổi dữ liệu giữa các partition. Shuffle là một trong những chi phí lớn nhất của pipeline. Đồ án dùng <code>spark.sql.shuffle.partitions=16</code>, bật Adaptive Query Execution (AQE) và thử nghiệm 8/16/32 partition ở mức 100k để kiểm tra ảnh hưởng [1], [3].</p>
+<h3>2.4. Spark SQL và xử lý dữ liệu có cấu trúc</h3>
+<p>Spark SQL cung cấp cách biểu diễn truy vấn trên dữ liệu có cấu trúc, bao gồm DataFrame API và cú pháp SQL. Trong đồ án, DataFrame API được ưu tiên vì dễ kiểm soát schema, dễ viết kiểm thử và hạn chế lỗi chuỗi SQL động. Các phép toán quan trọng gồm <code>join</code>, <code>filter</code>, <code>groupBy</code>, <code>agg</code>, <code>window</code>, <code>cast</code> và <code>partitionBy</code> [3].</p>
+<h3>2.5. Parquet và nén Snappy</h3>
+<p>Parquet là định dạng lưu trữ dạng cột, phù hợp cho phân tích vì chỉ đọc các cột cần thiết, hỗ trợ schema và nén tốt. Trong đồ án, các bảng đầu ra được ghi bằng Parquet với nén Snappy. Fact được phân vùng theo <code>order_month</code> để giảm dữ liệu quét khi truy vấn theo tháng. Hai bảng tổng hợp nhỏ được ghi với <code>coalesce(1)</code> để tránh quá nhiều tệp nhỏ [4].</p>
+<h3>2.6. Mô hình data lake cục bộ thu nhỏ</h3>
+<p>Đồ án mô phỏng một data lake cục bộ với các vùng:</p>
+<ul>
+<li><code>data/raw</code>: dữ liệu nguồn CSV/JSON và manifest.</li>
+<li><code>data/processed</code>: bảng fact đã làm sạch.</li>
+<li><code>data/analytics</code>: bảng tổng hợp phục vụ phân tích.</li>
+<li><code>data/quarantine</code>: bản ghi lỗi, giữ payload gốc và lý do loại.</li>
+<li><code>data/quality</code>: báo cáo chất lượng, đối soát và manifest của run.</li>
+</ul>
+<p>Cách tổ chức này giúp tách dữ liệu nguồn, dữ liệu đã xử lý và dữ liệu lỗi; đồng thời hỗ trợ truy vết và tái chạy. Đây không phải data lake phân tán đầy đủ và không dùng HDFS. Cách tách vùng dữ liệu và kiểm soát luồng biến đổi theo hướng data-intensive cũng được thảo luận trong [7].</p>
+<h3>2.7. Công cụ hỗ trợ</h3>
+<ul>
+<li><strong>Python 3.13.14:</strong> ngôn ngữ cài đặt generator, pipeline, benchmark và test [5].</li>
+<li><strong>pytest:</strong> chạy kiểm thử tự động, có marker <code>integration</code> cho test end-to-end [8].</li>
+<li><strong>matplotlib:</strong> vẽ biểu đồ hiệu năng từ summary JSON.</li>
+<li><strong>Hadoop winutils 3.3.6:</strong> thành phần hỗ trợ tương thích Hadoop trên Windows; đây là binary cộng đồng, không phải thành phần chính thức của Spark [9].</li>
+<li><strong>PowerShell 5.1:</strong> shell chạy lệnh trên Windows.</li>
+</ul>
+<h3>2.8. Kết chương</h3>
+<p>Chương này đã trình bày các khái niệm nền tảng được sử dụng trực tiếp: Spark/DataFrame, lazy evaluation, shuffle, Parquet và mô hình lưu trữ theo vùng. Chương tiếp theo mô tả dữ liệu cụ thể, schema và yêu cầu của hệ thống.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 3. DỮ LIỆU VÀ YÊU CẦU</h2>
+<h3>3.1. Bài toán dữ liệu và đặc trưng Big Data</h3>
+<p>Dữ liệu mô phỏng mô hình bán hàng thương mại điện tử. Mỗi đơn hàng thuộc một khách hàng, gồm một hoặc nhiều dòng hàng; mỗi dòng hàng tham chiếu một sản phẩm. Dữ liệu có quan hệ khóa ngoại:</p>
+<ul>
+<li><code>orders.customer_id</code> → <code>customers.customer_id</code></li>
+<li><code>order_items.order_id</code> → <code>orders.order_id</code></li>
+<li><code>order_items.product_id</code> → <code>products.product_id</code></li>
+</ul>
+<p>Bài toán yêu cầu JOIN ba bảng dimension (<code>customers</code>, <code>products</code>, <code>orders</code>) với bảng fact (<code>order_items</code>) để tạo bảng fact ở mức dòng hàng, sau đó tổng hợp doanh thu theo ngày và theo tháng/ngành hàng. Dữ liệu đầu vào có lỗi được sinh có kiểm soát, nên chất lượng dữ liệu là một phần trọng tâm, không chỉ là bước phụ.</p>
+<h3>3.2. Nguồn dữ liệu và cách thu thập</h3>
+<p>Dữ liệu được sinh bằng module <code>ecom_pipeline.generator</code>, không lấy từ hệ thống thật. Generator dùng seed mặc định <code>42</code>, dải ngày <code>2023-01-01</code> đến <code>2025-12-31</code>, số item mỗi đơn từ 1 đến 4. Tỷ lệ lỗi mặc định:</p>
+<table>
+<thead>
+<tr>
+<th>Loại lỗi</th>
+<th style="text-align: right;">Tỷ lệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Null</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr>
+<td>Orphan</td>
+<td style="text-align: right;">0,5%</td>
+</tr>
+<tr>
+<td>Invalid value</td>
+<td style="text-align: right;">0,5%</td>
+</tr>
+<tr>
+<td>Invalid timestamp</td>
+<td style="text-align: right;">0,5%</td>
+</tr>
+<tr>
+<td>Corrupt JSON</td>
+<td style="text-align: right;">0,2%</td>
+</tr>
+</tbody>
+</table>
+<p>Generator ghi bốn bảng và tệp <code>_manifest.json</code> mô tả cấu hình, số dòng, dung lượng, seed và tỷ lệ lỗi. Dữ liệu được sinh theo lô; không có luồng sự kiện thời gian thực. Thời gian sinh lô được đo riêng trong benchmark để không trộn với thời gian xử lý.</p>
+<h3>3.3. Mô hình dữ liệu nguồn</h3>
+<p><img alt="Hình 3.1. ERD của bốn bảng dữ liệu nguồn" src="report/assets/erd.png"></p>
+<p><em>Hình 3.1. ERD của bốn bảng dữ liệu nguồn.</em></p>
+<h4>Bảng 3.1. Schema bảng <code>customers</code></h4>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Kiểu raw</th>
+<th>Kiểu sau làm sạch</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customer_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>full_name</code></td>
+<td>String</td>
+<td>String</td>
+<td>Họ tên khách hàng</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>String</td>
+<td>String</td>
+<td>Email, chuẩn hóa chữ thường</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>String</td>
+<td>String</td>
+<td>Thành phố</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td>String</td>
+<td>String</td>
+<td>Quốc gia</td>
+</tr>
+<tr>
+<td><code>signup_date</code></td>
+<td>String</td>
+<td>Date</td>
+<td>Ngày đăng ký</td>
+</tr>
+<tr>
+<td><code>segment</code></td>
+<td>String</td>
+<td>String</td>
+<td>Phân khúc: <code>NEW</code>, <code>REGULAR</code>, <code>VIP</code></td>
+</tr>
+<tr>
+<td><code>ingested_at</code></td>
+<td>String</td>
+<td>Timestamp</td>
+<td>Thời điểm ghi nhận</td>
+</tr>
+</tbody>
+</table>
+<h4>Bảng 3.2. Schema bảng <code>products</code></h4>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Kiểu raw</th>
+<th>Kiểu sau làm sạch</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>product_name</code></td>
+<td>String</td>
+<td>String</td>
+<td>Tên sản phẩm</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>String</td>
+<td>String</td>
+<td>Ngành hàng</td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td>String</td>
+<td>String</td>
+<td>Thương hiệu</td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>String</td>
+<td>Decimal(18,2)</td>
+<td>Giá niêm yết</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td>String</td>
+<td>Boolean</td>
+<td>Trạng thái kinh doanh</td>
+</tr>
+<tr>
+<td><code>ingested_at</code></td>
+<td>String</td>
+<td>Timestamp</td>
+<td>Thời điểm ghi nhận</td>
+</tr>
+</tbody>
+</table>
+<h4>Bảng 3.3. Schema bảng <code>orders</code></h4>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Kiểu raw</th>
+<th>Kiểu sau làm sạch</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>customer_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa ngoại tới <code>customers</code></td>
+</tr>
+<tr>
+<td><code>order_ts</code></td>
+<td>String</td>
+<td>Timestamp</td>
+<td>Thời điểm đặt hàng</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>String</td>
+<td>String</td>
+<td><code>PLACED</code>, <code>PAID</code>, <code>SHIPPED</code>, <code>DELIVERED</code>, <code>CANCELLED</code>, <code>RETURNED</code></td>
+</tr>
+<tr>
+<td><code>payment_method</code></td>
+<td>String</td>
+<td>String</td>
+<td><code>COD</code>, <code>CREDIT_CARD</code>, <code>E_WALLET</code>, <code>BANK_TRANSFER</code></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>String</td>
+<td>String</td>
+<td><code>WEB</code>, <code>MOBILE_APP</code>, <code>MARKETPLACE</code></td>
+</tr>
+<tr>
+<td><code>shipping_city</code></td>
+<td>String</td>
+<td>String</td>
+<td>Thành phố giao hàng</td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>String</td>
+<td>String</td>
+<td>Chỉ chấp nhận <code>VND</code></td>
+</tr>
+<tr>
+<td><code>ingested_at</code></td>
+<td>String</td>
+<td>Timestamp</td>
+<td>Thời điểm ghi nhận</td>
+</tr>
+</tbody>
+</table>
+<h4>Bảng 3.4. Schema bảng <code>order_items</code></h4>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Kiểu raw</th>
+<th>Kiểu sau làm sạch</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>order_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa ngoại tới <code>orders</code></td>
+</tr>
+<tr>
+<td><code>product_id</code></td>
+<td>String</td>
+<td>String</td>
+<td>Khóa ngoại tới <code>products</code></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>String</td>
+<td>Integer</td>
+<td>Số lượng, 1–100</td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>String</td>
+<td>Decimal(18,2)</td>
+<td>Giá bán tại thời điểm mua</td>
+</tr>
+<tr>
+<td><code>discount_pct</code></td>
+<td>String</td>
+<td>Decimal(5,4)</td>
+<td>Tỷ lệ giảm giá, 0–0,9</td>
+</tr>
+<tr>
+<td><code>ingested_at</code></td>
+<td>String</td>
+<td>Timestamp</td>
+<td>Thời điểm ghi nhận</td>
+</tr>
+</tbody>
+</table>
+<p>Tất cả trường raw được khai báo <code>StringType</code> trong <code>schemas.py</code>, kèm cột <code>_corrupt_record</code>. Cách làm này tránh việc Spark tự suy luận kiểu dữ liệu và giúp phát hiện lỗi ép kiểu một cách tường minh. Sau khi làm sạch, dữ liệu mới được ép sang kiểu số, ngày, thời gian và boolean.</p>
+<p><strong>Ví dụ bản ghi raw thực tế:</strong></p>
+<pre><code class="language-text">customer_id,full_name,email,city,country,signup_date,segment,ingested_at
+CUS00000001,Vo Van Ha,ha.vo1@example.com,Da Nang,Vietnam,2021-07-10,REGULAR,2021-08-01T00:58:16
+</code></pre>
+<pre><code class="language-json">{&quot;order_id&quot;: &quot;ORD0000000001&quot;, &quot;customer_id&quot;: &quot;CUS00000048&quot;, &quot;order_ts&quot;: &quot;2024-11-23T11:42:24&quot;, &quot;status&quot;: &quot;SHIPPED&quot;, &quot;payment_method&quot;: &quot;CREDIT_CARD&quot;, &quot;channel&quot;: &quot;WEB&quot;, &quot;shipping_city&quot;: &quot;Can Tho&quot;, &quot;currency&quot;: &quot;VND&quot;, &quot;ingested_at&quot;: &quot;2024-11-23T14:57:20&quot;}
+</code></pre>
+<pre><code class="language-text">item_id,order_id,product_id,quantity,unit_price,discount_pct,ingested_at
+ITM000000000001,ORD0000000001,PRD00000049,1,1747158.57,0.2000,2024-11-25T03:00:35
+</code></pre>
+<h3>3.4. Quy mô dữ liệu thực tế</h3>
+<p>Bảng 3.5 tổng hợp số dòng raw thực tế từ manifest của các run benchmark chính. Số dòng orders lớn hơn số đơn yêu cầu vì generator có chèn bản ghi lỗi/trùng; số dòng order_items cũng lớn hơn số item cơ sở.</p>
+<h4>Bảng 3.5. Quy mô dữ liệu raw thực tế</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Đơn hàng</th>
+<th style="text-align: right;">Customers</th>
+<th style="text-align: right;">Products</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Order items</th>
+<th style="text-align: right;">Tổng dòng raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">12.638</td>
+<td style="text-align: right;">1.010</td>
+<td style="text-align: right;">101.014</td>
+<td style="text-align: right;">252.516</td>
+<td style="text-align: right;">367.178</td>
+</tr>
+<tr>
+<td style="text-align: right;">500.000</td>
+<td style="text-align: right;">63.212</td>
+<td style="text-align: right;">5.041</td>
+<td style="text-align: right;">504.946</td>
+<td style="text-align: right;">1.264.611</td>
+<td style="text-align: right;">1.837.810</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">126.234</td>
+<td style="text-align: right;">5.051</td>
+<td style="text-align: right;">1.009.887</td>
+<td style="text-align: right;">2.526.932</td>
+<td style="text-align: right;">3.668.104</td>
+</tr>
+</tbody>
+</table>
+<p>Dung lượng raw tương ứng khoảng 45,7 MB, 228,6 MB và 456,7 MB. Đây là quy mô vừa, phù hợp để kiểm chứng pipeline trên một máy; báo cáo không tuyên bố đây là dữ liệu production.</p>
+<h3>3.5. Data contract đầu ra</h3>
+<p>Đầu ra chính gồm:</p>
+<ul>
+<li><code>fact_order_lines</code>: bảng fact ở mức một dòng hàng, mỗi <code>item_id</code> là duy nhất.</li>
+<li><code>daily_sales</code>: tổng hợp theo <code>order_date</code>, chỉ gồm đơn doanh thu.</li>
+<li><code>monthly_category_sales</code>: tổng hợp theo <code>order_month</code> và <code>category</code>, chỉ gồm đơn doanh thu.</li>
+<li><code>quarantine</code>: bản ghi lỗi theo bảng, giữ payload gốc và lý do loại.</li>
+<li><code>quality_report.json</code>: số dòng, lý do loại, orphan, quality gate, timings, kích thước output.</li>
+<li><code>verification_report.json</code>: kết quả 15 kiểm tra đối soát.</li>
+<li><code>run_manifest.json</code>: cấu hình run, môi trường, nguồn, thời gian.</li>
+</ul>
+<h4>Bảng 3.6. Data contract của các đầu ra chính</h4>
+<table>
+<thead>
+<tr>
+<th>Đầu ra</th>
+<th>Grain</th>
+<th>Trường chính</th>
+<th>Định dạng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fact_order_lines</code></td>
+<td>1 dòng / <code>item_id</code></td>
+<td>Khóa, thời gian, trạng thái, dimension, số lượng, giá, giảm giá, gross/discount/net, cờ doanh thu</td>
+<td>Parquet, partition <code>order_month</code></td>
+</tr>
+<tr>
+<td><code>daily_sales</code></td>
+<td>1 dòng / <code>order_date</code></td>
+<td><code>total_orders</code>, <code>units_sold</code>, <code>gross_revenue</code>, <code>discount_amount</code>, <code>net_revenue</code>, <code>avg_order_value</code></td>
+<td>Parquet</td>
+</tr>
+<tr>
+<td><code>monthly_category_sales</code></td>
+<td>1 dòng / (<code>order_month</code>, <code>category</code>)</td>
+<td><code>total_orders</code>, <code>units_sold</code>, <code>gross_revenue</code>, <code>discount_amount</code>, <code>net_revenue</code></td>
+<td>Parquet</td>
+</tr>
+<tr>
+<td><code>quarantine</code></td>
+<td>1 dòng / bản ghi lỗi</td>
+<td><code>table</code>, <code>reject_reason</code>, <code>record_key</code>, <code>raw_record</code>, <code>rejected_at</code></td>
+<td>Parquet</td>
+</tr>
+<tr>
+<td><code>quality_report</code></td>
+<td>1 tệp / run</td>
+<td>Chất lượng, orphan, quality gate, timings, output</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>verification_report</code></td>
+<td>1 tệp / run</td>
+<td>15 check và trạng thái PASS/FAIL</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc doanh thu:</p>
+<ul>
+<li>Fact giữ mọi dòng có trạng thái hợp lệ, kể cả <code>PLACED</code>, <code>CANCELLED</code>, <code>RETURNED</code>.</li>
+<li>Cờ <code>is_revenue_sale = true</code> chỉ cho <code>PAID</code>, <code>SHIPPED</code>, <code>DELIVERED</code>.</li>
+<li>Các bảng <code>daily_sales</code> và <code>monthly_category_sales</code> lọc <code>is_revenue_sale = true</code>.</li>
+<li>Công thức:</li>
+<li><code>gross_amount = quantity × unit_price</code></li>
+<li><code>discount_amount = gross_amount × discount_pct</code></li>
+<li><code>net_amount = gross_amount − discount_amount</code></li>
+</ul>
+<p>Các giá trị tiền được làm tròn 2 chữ số thập phân và lưu bằng <code>DecimalType</code>.</p>
+<h3>3.6. Yêu cầu chức năng và phi chức năng</h3>
+<p><strong>Chức năng:</strong></p>
+<ol>
+<li>Đọc bốn bảng raw với schema tường minh.</li>
+<li>Chuẩn hóa, kiểm tra miền giá trị, ép kiểu và loại bản ghi lỗi.</li>
+<li>Dedup theo khóa chính, giữ bản ghi mới nhất.</li>
+<li>Kiểm tra orphan/FK trước khi JOIN.</li>
+<li>JOIN và tạo <code>fact_order_lines</code>.</li>
+<li>Tính gross/discount/net và cờ doanh thu.</li>
+<li>Tổng hợp <code>daily_sales</code> và <code>monthly_category_sales</code>.</li>
+<li>Ghi Parquet, quarantine và báo cáo.</li>
+<li>Đọc lại, đối soát và trả exit code phù hợp.</li>
+<li>Cung cấp log, manifest và benchmark.</li>
+</ol>
+<p><strong>Phi chức năng:</strong></p>
+<ul>
+<li>Tái lập: seed cố định, cấu hình rõ, lệnh chạy trong README.</li>
+<li>Truy vết: mỗi run có manifest, log và báo cáo riêng.</li>
+<li>Cô lập lỗi: bản ghi lỗi vào quarantine, không dừng job.</li>
+<li>Hiệu năng: chạy được 1M đơn trên máy local 8 CPU/32 GB.</li>
+<li>An toàn dữ liệu: dữ liệu mô phỏng, không có PII thật.</li>
+<li>Khả năng kiểm thử: các quy tắc chính có test tự động.</li>
+</ul>
+<h3>3.7. Kết chương</h3>
+<p>Chương này đã mô tả nguồn dữ liệu, schema, quy mô, data contract và yêu cầu. Chương 4 trình bày thiết kế hệ thống để đáp ứng các yêu cầu đó.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 4. THIẾT KẾ HỆ THỐNG</h2>
+<h3>4.1. Kiến trúc tổng thể</h3>
+<p><img alt="Hình 4.1. Kiến trúc tổng thể của pipeline" src="report/assets/architecture.png"></p>
+<p><em>Hình 4.1. Kiến trúc tổng thể của pipeline.</em></p>
+<p>Kiến trúc gồm các thành phần:</p>
+<ul>
+<li><strong>Raw zone:</strong> bốn bảng CSV/JSON và manifest.</li>
+<li><strong>Ingestion:</strong> đọc bằng PySpark với schema tường minh, thêm <code>_source_file</code>.</li>
+<li><strong>Cleaning/Validation:</strong> chuẩn hóa, ép kiểu, kiểm tra miền, dedup, tạo quarantine.</li>
+<li><strong>Reference validation:</strong> kiểm tra orphan/FK bằng <code>left_anti</code>/<code>left_semi</code>.</li>
+<li><strong>Transformation:</strong> JOIN, tính gross/discount/net, <code>is_revenue_sale</code>.</li>
+<li><strong>Aggregation:</strong> <code>daily_sales</code>, <code>monthly_category_sales</code>.</li>
+<li><strong>Serving/Storage:</strong> Parquet + Snappy, fact partition theo <code>order_month</code>.</li>
+<li><strong>Verification/Reporting:</strong> đọc lại, 15 check, quality/verification/manifest.</li>
+<li><strong>Benchmark:</strong> generator + pipeline + summary + charts.</li>
+</ul>
+<p>Ranh giới hệ thống là batch trên filesystem cục bộ. Không có message queue, không có cluster, không có API/dashboard.</p>
+<h3>4.2. Luồng dữ liệu</h3>
+<p><img alt="Hình 4.2. Luồng dữ liệu chi tiết từ raw đến output và đối soát" src="report/assets/data_flow.png"></p>
+<p><em>Hình 4.2. Luồng dữ liệu chi tiết từ raw đến output và đối soát.</em></p>
+<p>Luồng xử lý:</p>
+<ol>
+<li>Generator ghi bốn bảng raw và <code>_manifest.json</code>.</li>
+<li>Pipeline audit số dòng raw và kiểm tra dung lượng đĩa.</li>
+<li>Đọc từng bảng bằng schema <code>StringType</code>, <code>PERMISSIVE</code>, <code>_corrupt_record</code>.</li>
+<li>Làm sạch, chuẩn hóa, kiểm tra miền, gán lý do lỗi ưu tiên đầu tiên.</li>
+<li>Dedup theo khóa chính, giữ <code>ingested_at</code> mới nhất; hòa giải bằng <code>_source_file</code>.</li>
+<li>Ghi quarantine cho bản ghi lỗi và bản ghi trùng.</li>
+<li>Kiểm tra orphan: orders thiếu customer, order_items thiếu order/product.</li>
+<li>JOIN các bảng đã hợp lệ, tạo fact.</li>
+<li>Tính gross/discount/net và <code>is_revenue_sale</code>.</li>
+<li>Tổng hợp daily/monthly từ các dòng doanh thu.</li>
+<li>Ghi fact (partition <code>order_month</code>), analytics (<code>coalesce(1)</code>), quarantine.</li>
+<li>Đọc lại, chạy 15 check, ghi quality/verification/manifest.</li>
+<li>Tính quality gate và trả exit code.</li>
+</ol>
+<h3>4.3. Lựa chọn công nghệ</h3>
+<h4>Bảng 4.1. Lựa chọn công nghệ và lý do</h4>
+<table>
+<thead>
+<tr>
+<th>Công nghệ</th>
+<th>Vai trò</th>
+<th>Lý do chọn</th>
+<th>Vị trí trong kiến trúc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache Spark 4.3.0</td>
+<td>Engine xử lý batch</td>
+<td>DataFrame/SQL, xử lý song song, phù hợp nhiều bảng và JOIN</td>
+<td>Ingestion → Processing → Aggregation</td>
+</tr>
+<tr>
+<td>PySpark</td>
+<td>API Python</td>
+<td>Dễ đọc, dễ test, tích hợp generator/benchmark</td>
+<td>Toàn bộ pipeline</td>
+</tr>
+<tr>
+<td>Spark SQL/DataFrame</td>
+<td>Biến đổi dữ liệu</td>
+<td>Schema rõ, tối ưu hóa, hạn chế SQL động</td>
+<td>Cleaning, JOIN, aggregate</td>
+</tr>
+<tr>
+<td>Parquet + Snappy</td>
+<td>Lưu trữ đầu ra</td>
+<td>Dạng cột, nén tốt, schema, predicate pushdown</td>
+<td>Processed/Analytics</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Dữ liệu dimension/order_items</td>
+<td>Đơn giản, dễ kiểm tra bằng mắt</td>
+<td>Raw</td>
+</tr>
+<tr>
+<td>JSON Lines</td>
+<td>Dữ liệu orders</td>
+<td>Hỗ trợ bản ghi lồng/không đồng nhất, dễ mô phỏng corrupt</td>
+<td>Raw</td>
+</tr>
+<tr>
+<td>Python 3.13.14</td>
+<td>Ngôn ngữ</td>
+<td>Ổn định với PySpark 4.3.0 trong môi trường đã kiểm chứng</td>
+<td>Generator, pipeline, test</td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>Kiểm thử</td>
+<td>Fixture, marker, dễ chạy theo nhóm</td>
+<td>Test</td>
+</tr>
+<tr>
+<td>matplotlib</td>
+<td>Biểu đồ</td>
+<td>Sinh PNG từ JSON summary</td>
+<td>Benchmark</td>
+</tr>
+<tr>
+<td>PowerShell 5.1</td>
+<td>Shell</td>
+<td>Có sẵn trên Windows 11</td>
+<td>Vận hành</td>
+</tr>
+<tr>
+<td>Hadoop winutils 3.3.6</td>
+<td>Tương thích Windows</td>
+<td>Hỗ trợ Hadoop client trên Windows</td>
+<td>Môi trường Spark</td>
+</tr>
+</tbody>
+</table>
+<p>Không chọn các công nghệ ngoài phạm vi như Kafka, HDFS cluster, Docker/Kubernetes vì bài toán là batch trên một máy và mục tiêu là hiểu quy trình xử lý, không phải vận hành hạ tầng phân tán.</p>
+<h3>4.4. Thiết kế schema và data contract</h3>
+<p>Raw schema dùng <code>StringType</code> cho mọi trường, thêm <code>_corrupt_record</code> và <code>_source_file</code>. Việc giữ raw dạng chuỗi giúp:</p>
+<ul>
+<li>Không mất dữ liệu gốc khi một trường không ép kiểu được.</li>
+<li>Phân biệt lỗi do null/blank, sai định dạng, ngoài miền.</li>
+<li>Ghi quarantine với payload gốc để điều tra.</li>
+</ul>
+<p>Sau làm sạch, schema được chuẩn hóa:</p>
+<ul>
+<li>Khóa và dimension: <code>StringType</code>.</li>
+<li>Thời gian: <code>TimestampType</code>; ngày: <code>DateType</code>.</li>
+<li>Tiền: <code>DecimalType(18,2)</code> ở cleaning, <code>DecimalType(20,2)</code> ở fact.</li>
+<li>Số lượng: <code>IntegerType</code>.</li>
+<li>Giảm giá: <code>DecimalType(5,4)</code>.</li>
+<li>Cờ doanh thu: <code>BooleanType</code>.</li>
+</ul>
+<p>Fact có 26 cột khi đọc từ Parquet (bao gồm <code>order_month</code> do partition). Mỗi <code>item_id</code> là duy nhất sau dedup và JOIN.</p>
+<h3>4.5. Thiết kế xử lý chất lượng</h3>
+<p>Mỗi bản ghi lỗi được gán <strong>lý do ưu tiên đầu tiên</strong> theo thứ tự kiểm tra. Các lý do chính:</p>
+<ul>
+<li><code>corrupt_record</code>: JSON không parse được.</li>
+<li><code>invalid_cast</code>: không ép kiểu được ngày/giờ/số/boolean.</li>
+<li><code>null_primary_key</code>: khóa chính null hoặc blank.</li>
+<li><code>invalid_timestamp</code>: ngoài khoảng thời gian hợp lệ.</li>
+<li><code>invalid_price</code>, <code>invalid_quantity</code>, <code>invalid_discount</code>: ngoài miền.</li>
+<li><code>invalid_status</code>, <code>invalid_payment_method</code>, <code>invalid_channel</code>, <code>invalid_currency</code>, <code>invalid_segment</code>, <code>invalid_dimension</code>.</li>
+<li><code>orphan_customer</code>, <code>orphan_order</code>, <code>orphan_product</code>.</li>
+<li><code>duplicate_primary_key</code>.</li>
+</ul>
+<p>Quarantine có schema:</p>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>Bảng nguồn</td>
+</tr>
+<tr>
+<td><code>reject_reason</code></td>
+<td>Lý do loại</td>
+</tr>
+<tr>
+<td><code>record_key</code></td>
+<td>Khóa bản ghi (nếu có)</td>
+</tr>
+<tr>
+<td><code>raw_record</code></td>
+<td>Payload gốc dạng JSON</td>
+</tr>
+<tr>
+<td><code>rejected_at</code></td>
+<td>Thời điểm loại</td>
+</tr>
+</tbody>
+</table>
+<p>Quality gate mặc định: tỷ lệ loại ≤ 20%. Nếu vượt ngưỡng, pipeline trả exit code thất bại dù verification có thể vẫn chạy. Ngưỡng này được chọn để phát hiện bất thường dữ liệu, không dùng để che giấu lỗi.</p>
+<h3>4.6. Thiết kế JOIN và tổng hợp</h3>
+<p>Sau khi làm sạch:</p>
+<ol>
+<li><code>orders</code> được lọc theo customer tồn tại (<code>left_semi</code>), orphan được ghi riêng.</li>
+<li><code>order_items</code> được lọc theo order tồn tại, sau đó theo product tồn tại.</li>
+<li>JOIN <code>items → orders → customers → products</code> bằng <code>inner join</code>.</li>
+<li>Fact được tạo với grain <code>item_id</code>.</li>
+</ol>
+<p>Công thức:</p>
+<pre><code class="language-text">gross_amount    = quantity × unit_price
+discount_amount = gross_amount × discount_pct
+net_amount      = gross_amount − discount_amount
+is_revenue_sale = status ∈ {PAID, SHIPPED, DELIVERED}
+</code></pre>
+<p>Daily:</p>
+<pre><code class="language-text">total_orders   = count(distinct order_id) trên các dòng doanh thu
+units_sold     = sum(quantity)
+gross_revenue  = sum(gross_amount)
+discount_amount= sum(discount_amount)
+net_revenue    = sum(net_amount)
+avg_order_value= net_revenue / total_orders
+</code></pre>
+<p>Monthly theo <code>order_month</code>, <code>category</code> dùng cùng các chỉ tiêu, trừ <code>avg_order_value</code>.</p>
+<h3>4.7. Thiết kế lưu trữ và đối soát</h3>
+<ul>
+<li>Fact: <code>repartition("order_month")</code> và <code>partitionBy("order_month")</code>, nén Snappy.</li>
+<li>Analytics: <code>coalesce(1)</code> để gọn tệp.</li>
+<li>Quarantine: ghi theo bảng, <code>coalesce(1)</code>.</li>
+<li>Báo cáo: JSON UTF-8, dễ đọc bằng máy.</li>
+<li>Verification: đọc lại Parquet và chạy 15 check, gồm tồn tại output, số dòng, uniqueness, null, miền tiền, doanh thu, daily/monthly, partition.</li>
+</ul>
+<p>Việc đọc lại là quan trọng: nó kiểm tra dữ liệu thực sự ghi được, không chỉ kiểm tra DataFrame trong bộ nhớ.</p>
+<h3>4.8. Cấu hình Spark</h3>
+<table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>Giá trị</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spark.master</code></td>
+<td><code>local[*]</code></td>
+<td>Dùng tối đa lõi local</td>
+</tr>
+<tr>
+<td><code>spark.driver.memory</code></td>
+<td><code>4g</code></td>
+<td>Đủ cho 1M đơn trong môi trường 32 GB</td>
+</tr>
+<tr>
+<td><code>spark.sql.shuffle.partitions</code></td>
+<td><code>16</code></td>
+<td>Cân bằng với 8 logical CPU; sweep cho thấy 16 tốt nhất</td>
+</tr>
+<tr>
+<td><code>spark.sql.adaptive.enabled</code></td>
+<td><code>true</code></td>
+<td>Tối ưu kế hoạch khi chạy</td>
+</tr>
+<tr>
+<td><code>spark.sql.adaptive.coalescePartitions.enabled</code></td>
+<td><code>true</code></td>
+<td>Giảm partition nhỏ sau shuffle</td>
+</tr>
+<tr>
+<td><code>spark.sql.session.timeZone</code></td>
+<td><code>UTC</code></td>
+<td>Nhất quán thời gian</td>
+</tr>
+<tr>
+<td><code>spark.sql.parquet.compression.codec</code></td>
+<td><code>snappy</code></td>
+<td>Nén nhanh, phổ biến</td>
+</tr>
+<tr>
+<td><code>spark.sql.parquet.outputTimestampType</code></td>
+<td><code>TIMESTAMP_MICROS</code></td>
+<td>Độ chính xác microsecond</td>
+</tr>
+<tr>
+<td><code>spark.python.worker.reuse</code></td>
+<td><code>true</code></td>
+<td>Giảm chi phí khởi tạo worker trên Windows</td>
+</tr>
+<tr>
+<td><code>spark.python.worker.timeout</code></td>
+<td><code>120</code></td>
+<td>Tránh lỗi timeout khi khởi động chậm</td>
+</tr>
+<tr>
+<td><code>spark.ui.enabled</code></td>
+<td><code>false</code></td>
+<td>Giảm tài nguyên trong benchmark</td>
+</tr>
+<tr>
+<td><code>spark.local.dir</code></td>
+<td><code>%TEMP%\spark-ecom</code></td>
+<td>Tránh I/O trên OneDrive</td>
+</tr>
+</tbody>
+</table>
+<h3>4.9. Kết chương</h3>
+<p>Chương này đã trình bày kiến trúc, luồng dữ liệu, lựa chọn công nghệ, schema, xử lý chất lượng, JOIN/tổng hợp và đối soát. Chương 5 mô tả cài đặt và triển khai thực tế.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 5. CÀI ĐẶT VÀ TRIỂN KHAI</h2>
+<h3>5.1. Môi trường chạy</h3>
+<h4>Bảng 5.1. Môi trường chạy đã kiểm chứng</h4>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành</td>
+<td>Windows 11 (10.0.26300), PowerShell 5.1</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>8 logical processors</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>31,718 GB</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.13.14 trong <code>.venv</code></td>
+</tr>
+<tr>
+<td>PySpark</td>
+<td>4.3.0</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>OpenJDK 17.0.12 (<code>JAVA_HOME</code>)</td>
+</tr>
+<tr>
+<td>Spark master</td>
+<td><code>local[*]</code></td>
+</tr>
+<tr>
+<td>Driver memory</td>
+<td><code>4g</code></td>
+</tr>
+<tr>
+<td>Shuffle partitions</td>
+<td>16 (mặc định), sweep 8/16/32</td>
+</tr>
+<tr>
+<td><code>spark.local.dir</code></td>
+<td><code>%TEMP%\spark-ecom</code></td>
+</tr>
+<tr>
+<td>Seed generator</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Dung lượng trống</td>
+<td>khoảng 8,3–9,1 GB trước các mức chính; 7,46 GB sau benchmark</td>
+</tr>
+</tbody>
+</table>
+<p>Không dùng Python 3.14 mặc định và Java 25 vì chưa được kiểm chứng với PySpark 4.3.0 trong môi trường này. Java 17 và Python 3.13 là cấu hình đã chạy ổn định.</p>
+<h3>5.2. Cấu trúc mã nguồn</h3>
+<h4>Bảng 5.2. Cấu trúc module mã nguồn</h4>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ecom_pipeline/config.py</code></td>
+<td>Cấu hình generator/pipeline, đường dẫn, error rates</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/schemas.py</code></td>
+<td>Schema raw, quarantine, danh sách miền giá trị</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/generator.py</code></td>
+<td>Sinh bốn bảng raw, chèn lỗi, ghi manifest</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/io_utils.py</code></td>
+<td>Đọc CSV/JSON, ghi Parquet/JSON, kiểm tra đĩa</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/cleaning.py</code></td>
+<td>Chuẩn hóa, validate, dedup, quarantine</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/transforms.py</code></td>
+<td>FK, JOIN, fact, daily/monthly</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/quality.py</code></td>
+<td>Tạo reject, gộp quarantine, đếm lý do</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/verification.py</code></td>
+<td>15 check đối soát</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/pipeline.py</code></td>
+<td>Orchestration, timing, báo cáo, exit code</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/spark_session.py</code></td>
+<td>SparkSession, Java/Hadoop, Windows path</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/benchmark.py</code></td>
+<td>Chạy nhiều scale/repeat, ghi summary</td>
+</tr>
+<tr>
+<td><code>ecom_pipeline/charts.py</code></td>
+<td>Vẽ biểu đồ từ summary</td>
+</tr>
+<tr>
+<td><code>scripts/smoke_test.py</code></td>
+<td>Kiểm tra Spark/Parquet tối thiểu</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>30 test tự động</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3. Generator</h3>
+<p>Generator dùng <code>random.Random(seed)</code> để tái lập. Với mỗi đơn:</p>
+<ul>
+<li>Chọn khách hàng, thời điểm, trạng thái, phương thức thanh toán, kênh, thành phố.</li>
+<li>Sinh 1–4 dòng hàng, mỗi dòng chọn sản phẩm, số lượng, giá, giảm giá.</li>
+<li>Áp dụng lỗi theo tỷ lệ cấu hình: null, duplicate, orphan, invalid value, invalid timestamp, corrupt JSON.</li>
+<li>Ghi CSV cho customers/products/order_items, JSON Lines cho orders.</li>
+<li>Ghi manifest với số dòng, dung lượng, seed, error rates và injected counts.</li>
+</ul>
+<p>Generator không dùng dữ liệu thật, không chứa PII thật. Email dùng <code>example.com</code>.</p>
+<h3>5.4. Pipeline</h3>
+<p>Pipeline được tổ chức thành các bước:</p>
+<ol>
+<li>Khởi tạo <code>SparkSession</code>.</li>
+<li>Audit raw counts, kiểm tra đĩa.</li>
+<li>Đọc bốn bảng với schema tường minh.</li>
+<li>Làm sạch từng bảng; persist các DataFrame hợp lệ bằng <code>MEMORY_AND_DISK</code>.</li>
+<li>Ghi quarantine cleaning.</li>
+<li>Kiểm tra orphan/FK; ghi quarantine reference.</li>
+<li>JOIN và tạo fact; persist fact.</li>
+<li>Tạo daily/monthly; persist.</li>
+<li>Ghi Parquet.</li>
+<li>Đọc lại, verification.</li>
+<li>Ghi quality/verification/manifest.</li>
+<li>Tính quality gate, trả exit code.</li>
+<li>Giải phóng persist và dừng Spark.</li>
+</ol>
+<p>Các pha được đo bằng <code>time.perf_counter()</code> và ghi vào <code>timings_sec</code>. Pipeline dùng <code>try/finally</code> để dừng Spark ngay cả khi lỗi.</p>
+<h3>5.5. Xử lý lỗi và quality gate</h3>
+<ul>
+<li>Thiếu tệp nguồn: <code>FileNotFoundError</code>, dừng run với thông báo rõ.</li>
+<li>Thiếu dung lượng: kiểm tra trước, dừng nếu dưới ngưỡng.</li>
+<li>Bản ghi lỗi: vào quarantine, không dừng job.</li>
+<li>Lỗi Spark tạm thời: được ghi vào log; benchmark có <code>--continue-on-failure</code> để không mất các run khác.</li>
+<li>Quality gate: reject ratio &gt; 20% → FAIL.</li>
+<li>Verification FAIL → exit code khác 0.</li>
+</ul>
+<p>Pipeline không tự retry để tránh che giấu lỗi. Việc retry được thực hiện thủ công và ghi nhận.</p>
+<h3>5.6. Kiểm thử</h3>
+<h4>Bảng 5.3. Phân bố 30 kiểm thử tự động</h4>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">Số test</th>
+<th>Nội dung chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_generator.py</code></td>
+<td style="text-align: right;">5</td>
+<td>Số dòng/khóa, schema, seed tái lập, lỗi cấu hình, manifest</td>
+</tr>
+<tr>
+<td><code>test_cleaning.py</code></td>
+<td style="text-align: right;">12</td>
+<td>Null/blank, ép kiểu, miền giá trị, normalize, dedup, quarantine</td>
+</tr>
+<tr>
+<td><code>test_transforms.py</code></td>
+<td style="text-align: right;">4</td>
+<td>JOIN, orphan, gross/discount/net, trạng thái doanh thu, daily/monthly, PII</td>
+</tr>
+<tr>
+<td><code>test_pipeline_integration.py</code></td>
+<td style="text-align: right;">2</td>
+<td>Pipeline thật trên dữ liệu sạch và dữ liệu lỗi, report/Parquet/quality gate</td>
+</tr>
+<tr>
+<td><code>test_benchmark.py</code></td>
+<td style="text-align: right;">7</td>
+<td>Expand scale/repeat/partition, median/min/max, failure, merge summary</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>30</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Kết quả chạy thật:</p>
+<pre><code class="language-text">23 passed in 384.92s   # Task 3
+30 passed in 387.38s   # Task 4 final regression
+</code></pre>
+<p>Hai test integration chạy pipeline trong subprocess để tránh xung đột <code>SparkSession</code>. Trên Windows, <code>spark.python.worker.reuse=true</code> và timeout 120 giây giúp giảm lỗi kết nối worker khi khởi động chậm.</p>
+<h3>5.7. Cách chạy</h3>
+<p>Từ thư mục gốc project:</p>
+<pre><code class="language-powershell"># 1) Tạo môi trường Python 3.13
+py -3.13 -m venv .venv
+
+# 2) Cài dependency
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pip install --upgrade pip
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pip install -r requirements.txt
+
+# 3) Smoke test
+&amp; &quot;.\.venv\Scripts\python.exe&quot; &quot;scripts\smoke_test.py&quot;
+
+# 4) Sinh dữ liệu 2.000 đơn
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.generator --orders 2000 --overwrite
+
+# 5) Chạy pipeline
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.pipeline `
+  --input &quot;data\raw&quot; `
+  --data-dir &quot;data&quot; `
+  --shuffle-partitions 16 `
+  --driver-memory &quot;4g&quot; `
+  --run-id &quot;small-2000&quot;
+
+# 6) Chạy toàn bộ test
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pytest -q
+
+# 7) Benchmark 100k x 3
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.benchmark `
+  --scales 100000 --repeats 3 --shuffle-partitions 16 `
+  --session-id main-100k --output-dir outputs\benchmark --continue-on-failure
+</code></pre>
+<p>Nếu <code>py -3.13</code> không có, thay bằng đường dẫn Python 3.13 trên máy. Không dùng Python 3.14 mặc định.</p>
+<h3>5.8. Kết chương</h3>
+<p>Chương này đã mô tả môi trường, cấu trúc module, generator, pipeline, xử lý lỗi, kiểm thử và lệnh chạy. Chương 6 trình bày thực nghiệm và đánh giá.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 6. THỰC NGHIỆM VÀ ĐÁNH GIÁ</h2>
+<h3>6.1. Mục tiêu và kịch bản</h3>
+<p>Mục tiêu thực nghiệm:</p>
+<ul>
+<li>Kiểm chứng pipeline chạy đúng ở nhiều quy mô.</li>
+<li>Đo thời gian sinh dữ liệu, thời gian pipeline và throughput.</li>
+<li>Đánh giá ảnh hưởng của số shuffle partition.</li>
+<li>Kiểm tra quality gate và 15 check đối soát.</li>
+<li>Ghi nhận trung thực outlier và lỗi tạm thời.</li>
+</ul>
+<p>Kịch bản:</p>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th style="text-align: right;">Quy mô</th>
+<th style="text-align: right;">Repeat</th>
+<th style="text-align: right;">Shuffle partitions</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smoke-2k-b</code></td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td>Smoke hợp lệ</td>
+</tr>
+<tr>
+<td><code>smoke-2k</code></td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td>Lần lỗi tạm thời, giữ làm bằng chứng</td>
+</tr>
+<tr>
+<td><code>main-100k</code></td>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td>Đo chính, có repeat</td>
+</tr>
+<tr>
+<td><code>main-500k</code></td>
+<td style="text-align: right;">500.000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td>Đo quy mô vừa</td>
+</tr>
+<tr>
+<td><code>main-1m</code></td>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td>Kiểm chứng quy mô lớn</td>
+</tr>
+<tr>
+<td><code>partitions-100k</code></td>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">1 mỗi mức</td>
+<td style="text-align: right;">8, 16, 32</td>
+<td>So sánh partition</td>
+</tr>
+</tbody>
+</table>
+<p>Định nghĩa thời gian:</p>
+<ul>
+<li><code>generation_sec</code>: chỉ thời gian generator ghi raw + manifest.</li>
+<li><code>pipeline_wall_sec</code>: wall time quanh <code>run_pipeline</code>, bao gồm tạo SparkSession, đọc, clean, join, aggregate, ghi, verification và report.</li>
+<li><code>total_elapsed_sec</code>: tổng generation + pipeline.</li>
+<li><code>throughput_orders_per_sec</code>: <code>scale_orders / pipeline_wall_sec</code>, không gồm generation.</li>
+<li><code>phase_*_sec</code>: thời gian từng pha trong <code>quality_report.timings_sec</code>.</li>
+</ul>
+<h3>6.2. Môi trường đo</h3>
+<p>Môi trường đo là máy local 8 logical CPU, 31,718 GB RAM, Windows 11, Python 3.13.14, Spark 4.3.0, Java 17.0.12. Dung lượng trống khoảng 9,07 GB trước 100k, 8,88 GB trước 500k, 8,27 GB trước 1M và 7,46 GB sau khi kết thúc. Mỗi run kiểm tra ngưỡng tối thiểu 2 GB.</p>
+<p>Không đo CPU/RSS theo run vì <code>psutil</code> không có trong môi trường. Báo cáo chỉ dùng CPU count, tổng RAM, dung lượng đĩa và thời gian Spark; không suy đoán mức dùng CPU/RAM.</p>
+<p>Lưu ý: <code>outputs/benchmark/environment.json</code> được chụp bằng lệnh <code>java</code> mặc định trên <code>PATH</code> nên có thể ghi Java 25; log và <code>run_result.json</code> của từng run xác nhận Spark thực tế dùng Java 17.0.12.</p>
+<h3>6.3. Kết quả theo quy mô</h3>
+<h4>Bảng 6.1. Kết quả hiệu năng theo quy mô</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Đơn hàng</th>
+<th style="text-align: right;">Runs</th>
+<th style="text-align: right;">Generation median (s)</th>
+<th style="text-align: right;">Pipeline median (s)</th>
+<th>Pipeline min–max (s)</th>
+<th style="text-align: right;">Tổng median (s)</th>
+<th style="text-align: right;">Throughput median (đơn/s)</th>
+<th style="text-align: right;">Fact rows</th>
+<th style="text-align: right;">Raw (MB)</th>
+<th style="text-align: right;">Output (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7,763</td>
+<td style="text-align: right;"><strong>45,274</strong></td>
+<td>41,322–66,936</td>
+<td style="text-align: right;">53,103</td>
+<td style="text-align: right;"><strong>2.208,8</strong></td>
+<td style="text-align: right;">231.443</td>
+<td style="text-align: right;">45,686</td>
+<td style="text-align: right;">14,834</td>
+</tr>
+<tr>
+<td style="text-align: right;">500.000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">420,187*</td>
+<td style="text-align: right;"><strong>102,047</strong></td>
+<td>88,419–115,676</td>
+<td style="text-align: right;">522,235*</td>
+<td style="text-align: right;"><strong>4.988,6</strong></td>
+<td style="text-align: right;">1.158.776</td>
+<td style="text-align: right;">228,629</td>
+<td style="text-align: right;">73,584</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">79,491</td>
+<td style="text-align: right;"><strong>169,339</strong></td>
+<td>169,339</td>
+<td style="text-align: right;">248,830</td>
+<td style="text-align: right;"><strong>5.905,3</strong></td>
+<td style="text-align: right;">2.311.446</td>
+<td style="text-align: right;">456,705</td>
+<td style="text-align: right;">145,610</td>
+</tr>
+</tbody>
+</table>
+<p>* Generation 500k có outlier: run 1 = 801,967 s, run 2 = 38,407 s. Median của hai giá trị là trung bình = 420,187 s. Số liệu được giữ nguyên, không loại bỏ.</p>
+<h4>Bảng 6.2. Kích thước đầu ra và chất lượng</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Đơn hàng</th>
+<th style="text-align: right;">Fact (MB)</th>
+<th style="text-align: right;">Analytics (MB)</th>
+<th style="text-align: right;">Quarantine (MB)</th>
+<th style="text-align: right;">Tổng output (MB)</th>
+<th style="text-align: right;">Reject ratio</th>
+<th>Verification</th>
+<th>Quality gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">13,218</td>
+<td style="text-align: right;">0,049</td>
+<td style="text-align: right;">1,567</td>
+<td style="text-align: right;">14,834</td>
+<td style="text-align: right;">0,0730</td>
+<td>15/15 PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td style="text-align: right;">500.000</td>
+<td style="text-align: right;">65,610</td>
+<td style="text-align: right;">0,050</td>
+<td style="text-align: right;">7,924</td>
+<td style="text-align: right;">73,584</td>
+<td style="text-align: right;">0,0733</td>
+<td>15/15 PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">130,049</td>
+<td style="text-align: right;">0,051</td>
+<td style="text-align: right;">15,510</td>
+<td style="text-align: right;">145,610</td>
+<td style="text-align: right;">0,0744</td>
+<td>15/15 PASS</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h4>Bảng 6.3. Số dòng raw, số dòng bị loại và số dòng fact</h4>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align: right;">100k</th>
+<th style="text-align: right;">500k</th>
+<th style="text-align: right;">1M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tổng dòng raw</td>
+<td style="text-align: right;">367.178</td>
+<td style="text-align: right;">1.837.810</td>
+<td style="text-align: right;">3.668.104</td>
+</tr>
+<tr>
+<td>Cleaning rejects</td>
+<td style="text-align: right;">9.046</td>
+<td style="text-align: right;">44.981</td>
+<td style="text-align: right;">89.519</td>
+</tr>
+<tr>
+<td>Reference rejects</td>
+<td style="text-align: right;">17.901</td>
+<td style="text-align: right;">89.806</td>
+<td style="text-align: right;">183.561</td>
+</tr>
+<tr>
+<td>Tổng rejects</td>
+<td style="text-align: right;">26.947</td>
+<td style="text-align: right;">134.787</td>
+<td style="text-align: right;">273.080</td>
+</tr>
+<tr>
+<td>Reject ratio</td>
+<td style="text-align: right;">7,3389%</td>
+<td style="text-align: right;">7,3341%</td>
+<td style="text-align: right;">7,4447%</td>
+</tr>
+<tr>
+<td>Fact rows</td>
+<td style="text-align: right;">231.443</td>
+<td style="text-align: right;">1.158.776</td>
+<td style="text-align: right;">2.311.446</td>
+</tr>
+<tr>
+<td>Revenue rows</td>
+<td style="text-align: right;">173.548</td>
+<td style="text-align: right;">869.438</td>
+<td style="text-align: right;">1.733.341</td>
+</tr>
+<tr>
+<td>Revenue sum (VND)</td>
+<td style="text-align: right;">1.429.009.496.922,81</td>
+<td style="text-align: right;">7.954.906.571.567,48</td>
+<td style="text-align: right;">15.435.920.086.548,27</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td style="text-align: right;">15/15</td>
+<td style="text-align: right;">15/15</td>
+<td style="text-align: right;">15/15</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Hình 6.1. Thời gian xử lý theo quy mô đơn hàng" src="../outputs/figures/runtime_vs_size.png"></p>
+<p><em>Hình 6.1. Thời gian xử lý theo quy mô đơn hàng.</em></p>
+<p><img alt="Hình 6.2. Throughput xử lý theo quy mô đơn hàng" src="../outputs/figures/throughput_vs_size.png"></p>
+<p><em>Hình 6.2. Throughput xử lý theo quy mô đơn hàng.</em></p>
+<h3>6.4. Phân rã theo pha</h3>
+<h4>Bảng 6.4. Thời gian trung vị theo pha</h4>
+<table>
+<thead>
+<tr>
+<th>Pha</th>
+<th style="text-align: right;">100k</th>
+<th style="text-align: right;">500k</th>
+<th style="text-align: right;">1M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spark_start</code></td>
+<td style="text-align: right;">0,258</td>
+<td style="text-align: right;">4,082</td>
+<td style="text-align: right;">7,765</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td style="text-align: right;">0,580</td>
+<td style="text-align: right;">3,366</td>
+<td style="text-align: right;">6,580</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td style="text-align: right;">13,150</td>
+<td style="text-align: right;">33,028</td>
+<td style="text-align: right;">54,007</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td style="text-align: right;">4,452</td>
+<td style="text-align: right;">12,741</td>
+<td style="text-align: right;">22,567</td>
+</tr>
+<tr>
+<td><code>aggregate</code></td>
+<td style="text-align: right;">3,268</td>
+<td style="text-align: right;">4,386</td>
+<td style="text-align: right;">5,973</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td style="text-align: right;">7,490</td>
+<td style="text-align: right;">11,229</td>
+<td style="text-align: right;">16,598</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td style="text-align: right;">4,485</td>
+<td style="text-align: right;">6,191</td>
+<td style="text-align: right;">9,768</td>
+</tr>
+<tr>
+<td><code>total_before_reports</code></td>
+<td style="text-align: right;">44,684</td>
+<td style="text-align: right;">101,473</td>
+<td style="text-align: right;">168,779</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td style="text-align: right;">44,756</td>
+<td style="text-align: right;">101,533</td>
+<td style="text-align: right;">168,836</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng các dòng pha không cộng khít <code>total_before_reports</code> vì thời gian ghi quarantine (sau bước verify) và một phần overhead hoàn tất run không nằm trong các timer pha; bảng giữ nguyên số đo, không phân bổ lại.</p>
+<p><img alt="Hình 6.3. Phân rã thời gian xử lý theo pha" src="../outputs/figures/phase_breakdown.png"></p>
+<p><em>Hình 6.3. Phân rã thời gian xử lý theo pha.</em></p>
+<p>Nhận xét: <code>clean</code> là pha lớn nhất ở mọi quy mô, kế đến là <code>join</code>, <code>write</code>, <code>verify</code>. <code>aggregate</code> tăng chậm vì daily/monthly có ít nhóm. Điều này phù hợp với đặc điểm dữ liệu: làm sạch và dedup phải quét toàn bộ bảng, trong khi tổng hợp chỉ tạo 1.095 dòng daily và 216 dòng monthly.</p>
+<h3>6.5. Sweep shuffle partitions</h3>
+<h4>Bảng 6.5. Sweep shuffle partition ở 100.000 đơn</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Partitions</th>
+<th style="text-align: right;">Pipeline (s)</th>
+<th style="text-align: right;"><code>spark_start</code> (s)</th>
+<th style="text-align: right;">Pipeline trừ startup (s)</th>
+<th style="text-align: right;">Throughput (đơn/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">67,709</td>
+<td style="text-align: right;">7,383</td>
+<td style="text-align: right;"><strong>60,326</strong></td>
+<td style="text-align: right;">1.476,9</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">41,255</td>
+<td style="text-align: right;">0,196</td>
+<td style="text-align: right;"><strong>41,059</strong></td>
+<td style="text-align: right;">2.424,0</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">44,220</td>
+<td style="text-align: right;">0,196</td>
+<td style="text-align: right;"><strong>44,024</strong></td>
+<td style="text-align: right;">2.261,4</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Hình 6.4. So sánh số shuffle partition ở mức 100.000 đơn" src="../outputs/figures/partitions-100k/runtime_vs_size.png"></p>
+<p><em>Hình 6.4. So sánh số shuffle partition ở mức 100.000 đơn.</em></p>
+<p>Run 8 partition là run đầu của phiên nên chịu cold start Spark khoảng 7,4 s; hai run sau dùng lại tiến trình nên <code>spark_start</code> khoảng 0,2 s. Kể cả sau khi trừ startup, 16 partition nhanh nhất; 32 partition không cải thiện và làm <code>aggregate</code>/<code>write</code> chậm hơn. Vì vậy cấu hình mặc định là 16.</p>
+<h3>6.6. Phân tích scaling</h3>
+<ul>
+<li>100k → 500k (×5 đơn) pipeline tăng từ 45,3 s lên 102,0 s (×2,25).</li>
+<li>500k → 1M (×2 đơn) pipeline tăng từ 102,0 s lên 169,3 s (×1,66).</li>
+<li>Throughput pipeline tăng từ khoảng 2.209 lên 4.989 rồi 5.905 đơn/s nhờ giảm chi phí cố định/khởi động và tận dụng persist/AQE tốt hơn.</li>
+</ul>
+<p>Không nên diễn giải đây là scaling tuyến tính lý tưởng. 1M chỉ có một repeat, 500k có hai repeat; số liệu đủ để chứng minh pipeline xử lý được quy mô, không đủ để kết luận về độ ổn định thống kê hoặc khả năng mở rộng ngang.</p>
+<h3>6.7. Kiểm chứng chất lượng và đối soát</h3>
+<p>Tất cả run chính đều có:</p>
+<ul>
+<li>Quality gate PASS với ngưỡng 20%.</li>
+<li>15/15 check PASS.</li>
+<li>Fact row count khớp expected từ counts.</li>
+<li><code>item_id</code> unique.</li>
+<li>Không null khóa/tiền, tiền không âm.</li>
+<li>Doanh thu fact khớp expected và khớp tổng theo trạng thái.</li>
+<li>Daily net khớp fact; monthly net khớp daily.</li>
+<li>Daily <code>order_date</code> unique; monthly group unique.</li>
+<li>Fact có 36 partition <code>order_month</code>.</li>
+</ul>
+<p>Ở 100k, doanh thu fact = daily = monthly = <code>1.429.009.496.922,81</code> VND. Con số này là bằng chứng mạnh cho tính nhất quán giữa các tầng dữ liệu.</p>
+<p>Cần phân biệt: <code>expected</code> trong check doanh thu là tổng <code>net_amount</code> tính từ fact trong bộ nhớ trước khi ghi. Check này xác nhận tính nhất quán sau khi ghi/đọc lại; công thức gross/discount/net được kiểm chứng riêng bằng unit test và ví dụ fact ở Mục 7.4.</p>
+<h3>6.8. Lỗi và outlier</h3>
+<p><strong>Lỗi smoke 2k:</strong> lần chạy <code>smoke-2k</code> đầu tiên thất bại với <code>FileNotFoundException</code> trên tệp <code>temp_shuffle_*</code> trong <code>%TEMP%\spark-ecom</code> ở bước verification. Đây là lỗi I/O tạm thời trên Windows, không phải lỗi logic nghiệp vụ. Chạy lại cùng cấu hình với session <code>smoke-2k-b</code> đã PASS. Lỗi và retry được giữ trong <code>outputs/benchmark/runs/smoke-2k/</code>, <code>outputs/benchmark/all_failures.json</code> và log. Không chỉnh sửa test để né lỗi.</p>
+<p><strong>Outlier generation 500k:</strong> run 1 mất 801,967 s để sinh dữ liệu, run 2 chỉ 38,407 s. Pipeline của hai run vẫn lần lượt 115,676 s và 88,419 s. Đây là bất thường I/O (OneDrive/antivirus/đĩa) chứ không phải logic pipeline. Báo cáo giữ nguyên outlier, không loại bỏ hay làm tròn.</p>
+<p><strong>Cold start 100k:</strong> run 1 có <code>spark_start</code> 7,104 s và pipeline 66,936 s; hai run sau 41,322 s và 45,274 s. Vì vậy báo cáo dùng median và nêu min–max.</p>
+<h3>6.9. Đánh giá tổng hợp</h3>
+<p>Kết quả cho thấy pipeline đáp ứng mục tiêu chức năng và có bằng chứng hiệu năng thực tế. Điểm mạnh là xử lý được 1M đơn, quality gate rõ, verification chặt và có quarantine. Điểm hạn chế là chạy local, dữ liệu mô phỏng, 1M chỉ một repeat, không đo CPU/RSS, không có cluster và không có dashboard/API. Các hạn chế này được nêu ở Chương 8.</p>
+<h3>6.10. Kết chương</h3>
+<p>Chương này đã trình bày kịch bản, môi trường, kết quả hiệu năng, phân rã pha, sweep partition, scaling, chất lượng và outlier. Chương 7 trình bày kết quả demo cụ thể.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 7. KẾT QUẢ DEMO</h2>
+<h3>7.1. Luồng demo</h3>
+<p>Demo tối thiểu:</p>
+<ol>
+<li>Chạy smoke test để kiểm tra Spark/Java/Parquet.</li>
+<li>Sinh dữ liệu 2.000 đơn.</li>
+<li>Chạy pipeline.</li>
+<li>Kiểm tra log, quality report, verification report.</li>
+<li>Đọc thử fact/daily/monthly.</li>
+<li>Chạy benchmark 100k và xem biểu đồ.</li>
+</ol>
+<h3>7.2. Kết quả smoke test</h3>
+<p>Log thật từ <code>outputs/logs/smoke_test.log</code>:</p>
+<pre><code class="language-text">Python version : 3.13.14
+Spark version  : 4.3.0
+Java version   : 17.0.12
+Spark master   : local[*]
+DataFrame rows : 3
+Parquet read   : rows=3, amount_sum=60.75
+SMOKE TEST PASS
+</code></pre>
+<p>Kết quả này xác nhận môi trường Spark, Java và ghi/đọc Parquet hoạt động trước khi chạy pipeline đầy đủ.</p>
+<h3>7.3. Kết quả pipeline 100k</h3>
+<p>Trích log thật từ <code>outputs/logs/pipeline_100k-orders.log</code>:</p>
+<pre><code class="language-text">Clean customers    valid=12274 rejected=364
+Clean products     valid=989 rejected=21
+Clean orders       valid=97897 rejected=3117
+Clean order_items  valid=246972 rejected=5544
+Fact rows=231443 expected_from_counts=231443 revenue_rows=173548 revenue_sum=1429009496922.81
+Analytics daily_sales rows=1095 monthly_category_sales rows=216
+Verification passed=True
+Kết thúc run 100k-orders: PASS | verification=True | reject_ratio=0.0734 | exit=0
+</code></pre>
+<h3>7.4. Ví dụ đầu ra fact</h3>
+<h4>Bảng 7.1. Ví dụ một dòng fact thực tế</h4>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item_id</code></td>
+<td><code>ITM000000000001</code></td>
+</tr>
+<tr>
+<td><code>order_id</code></td>
+<td><code>ORD0000000001</code></td>
+</tr>
+<tr>
+<td><code>customer_id</code></td>
+<td><code>CUS00000048</code></td>
+</tr>
+<tr>
+<td><code>product_id</code></td>
+<td><code>PRD00000049</code></td>
+</tr>
+<tr>
+<td><code>order_ts</code></td>
+<td><code>2024-11-23 11:42:24</code></td>
+</tr>
+<tr>
+<td><code>order_date</code></td>
+<td><code>2024-11-23</code></td>
+</tr>
+<tr>
+<td><code>order_month</code></td>
+<td><code>2024-11</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>SHIPPED</code></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td><code>1747158.57</code></td>
+</tr>
+<tr>
+<td><code>discount_pct</code></td>
+<td><code>0.2000</code></td>
+</tr>
+<tr>
+<td><code>gross_amount</code></td>
+<td><code>1747158.57</code></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td><code>349431.71</code></td>
+</tr>
+<tr>
+<td><code>net_amount</code></td>
+<td><code>1397726.86</code></td>
+</tr>
+<tr>
+<td><code>is_revenue_sale</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td><code>Beauty</code></td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td><code>Maybelline</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dòng này cho thấy gross = 1 × 1.747.158,57 = 1.747.158,57; discount = 20% = 349.431,71; net = 1.397.726,86. Vì trạng thái <code>SHIPPED</code>, dòng này được tính doanh thu.</p>
+<p>Ví dụ daily:</p>
+<pre><code class="language-json">{&quot;order_date&quot;:&quot;2023-01-02&quot;,&quot;total_orders&quot;:4,&quot;units_sold&quot;:36,&quot;gross_revenue&quot;:300846256.20,&quot;discount_amount&quot;:60679058.86,&quot;net_revenue&quot;:240167197.34,&quot;avg_order_value&quot;:60041799.34}
+</code></pre>
+<p>Ví dụ monthly:</p>
+<pre><code class="language-json">{&quot;order_month&quot;:&quot;2023-01&quot;,&quot;category&quot;:&quot;Beauty&quot;,&quot;total_orders&quot;:12,&quot;units_sold&quot;:36,&quot;gross_revenue&quot;:39443914.76,&quot;discount_amount&quot;:3528598.89,&quot;net_revenue&quot;:35915315.87}
+</code></pre>
+<h3>7.5. Báo cáo chất lượng và đối soát</h3>
+<h4>Bảng 7.2. Mười lăm kiểm tra đối soát</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">STT</th>
+<th>Check</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>output_exists:fact_order_lines</code></td>
+<td>Fact tồn tại</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>output_exists:daily_sales</code></td>
+<td>Daily tồn tại</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>output_exists:monthly_category_sales</code></td>
+<td>Monthly tồn tại</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>fact_row_count_matches</code></td>
+<td>Số dòng fact khớp expected</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>fact_item_id_unique</code></td>
+<td><code>item_id</code> duy nhất</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>fact_no_null_keys</code></td>
+<td>Không null khóa</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>fact_no_null_money</code></td>
+<td>Không null tiền</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>fact_money_nonnegative</code></td>
+<td>Tiền không âm</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>fact_revenue_matches_expected</code></td>
+<td>Doanh thu khớp expected</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>fact_revenue_matches_expected_status_sum</code></td>
+<td>Khớp tổng theo trạng thái</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>daily_net_matches_fact</code></td>
+<td>Daily net = fact</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>daily_order_date_unique</code></td>
+<td>Ngày duy nhất</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>monthly_net_matches_daily</code></td>
+<td>Monthly net = daily</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>monthly_group_unique</code></td>
+<td>Nhóm tháng/ngành duy nhất</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>fact_partitioned_by_order_month</code></td>
+<td>Fact phân vùng theo tháng</td>
+</tr>
+</tbody>
+</table>
+<h3>7.6. Biểu đồ benchmark</h3>
+<p>Các biểu đồ thật:</p>
+<ul>
+<li><code>outputs/figures/runtime_vs_size.png</code></li>
+<li><code>outputs/figures/throughput_vs_size.png</code></li>
+<li><code>outputs/figures/output_size_vs_size.png</code></li>
+<li><code>outputs/figures/phase_breakdown.png</code></li>
+<li><code>outputs/figures/partitions-100k/</code></li>
+</ul>
+<p>Các biểu đồ được sinh từ <code>combined_summary.json</code> và summary của session sweep, không vẽ thủ công.</p>
+<h3>7.7. Giới hạn demo</h3>
+<p>Demo không có dashboard/API. Bằng chứng gồm terminal log, JSON report, Parquet, CSV/JSON benchmark và PNG. Không sử dụng ảnh chụp giả. Nếu cần ảnh chụp màn hình, có thể chụp terminal khi chạy lại lệnh trong Phụ lục A.</p>
+<h3>7.8. Kết chương</h3>
+<p>Chương này đã trình bày kết quả smoke, pipeline 100k, ví dụ fact/daily/monthly, 15 check và biểu đồ. Chương 8 thảo luận điểm mạnh, hạn chế và bài học.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 8. THẢO LUẬN</h2>
+<h3>8.1. Điểm mạnh</h3>
+<ul>
+<li><strong>Schema tường minh:</strong> tránh <code>inferSchema</code>, giúp phát hiện lỗi ép kiểu và giữ payload gốc.</li>
+<li><strong>Quarantine:</strong> bản ghi lỗi không làm dừng job, có lý do và khóa để điều tra.</li>
+<li><strong>Dedup và FK rõ ràng:</strong> giảm nguy cơ nhân bản dữ liệu và JOIN sai.</li>
+<li><strong>Doanh thu có quy tắc:</strong> fact giữ mọi trạng thái, KPI chỉ tính trạng thái doanh thu.</li>
+<li><strong>Đối soát sau ghi:</strong> 15 check, phần lớn đọc lại Parquet; check doanh thu kỳ vọng dùng tổng tính từ fact trước khi ghi để so khớp, không thay thế unit test công thức.</li>
+<li><strong>Tái lập:</strong> seed, manifest, log, benchmark summary và lệnh chạy.</li>
+<li><strong>Kiểm thử:</strong> 30 test, gồm 2 test end-to-end.</li>
+<li><strong>Benchmark trung thực:</strong> có outlier, cold start, lỗi tạm thời và giới hạn repeat.</li>
+</ul>
+<h3>8.2. Hạn chế</h3>
+<ul>
+<li><strong>Local mode:</strong> chỉ chạy trên một máy, không đại diện cho cluster hoặc khả năng mở rộng ngang.</li>
+<li><strong>Dữ liệu mô phỏng:</strong> không phải giao dịch thật, không có PII thật; phân bố dữ liệu do generator quyết định.</li>
+<li><strong>Batch only:</strong> không xử lý streaming, không có yêu cầu độ trễ thấp.</li>
+<li><strong>Số repeat:</strong> 100k có 3, 500k có 2, 1M chỉ 1; chưa đủ để kết luận thống kê mạnh.</li>
+<li><strong>Không đo CPU/RSS:</strong> thiếu <code>psutil</code>, chỉ có CPU count, RAM tổng và thời gian.</li>
+<li><strong>Dung lượng:</strong> benchmark chiếm khoảng 1,57 GB; ổ C còn 7,46 GB sau khi chạy.</li>
+<li><strong>Không có dashboard/API/ML/Kafka/HDFS cluster:</strong> ngoài phạm vi.</li>
+<li><strong>Chưa có kiểm thử tái lập từ môi trường sạch:</strong> Task 6 là audit/đóng gói, không chạy lại toàn bộ benchmark; đây là hướng kiểm chứng bổ sung nếu cần.</li>
+</ul>
+<h3>8.3. Bài học kỹ thuật</h3>
+<ul>
+<li>Khai báo schema tường minh quan trọng hơn tiết kiệm vài dòng code.</li>
+<li>Trên Windows, đường dẫn có dấu cách, Java version và Hadoop winutils có thể gây lỗi khó hiểu; cần chuẩn hóa môi trường.</li>
+<li><code>spark.local.dir</code> nên nằm ngoài OneDrive để giảm I/O bất thường.</li>
+<li>Shuffle partition cần phù hợp số CPU; nhiều partition hơn không luôn nhanh hơn.</li>
+<li>Verification sau ghi phát hiện lỗi mà kiểm tra DataFrame trong bộ nhớ có thể bỏ qua.</li>
+<li>Outlier và lỗi tạm thời phải được giữ lại, không được che giấu.</li>
+</ul>
+<h3>8.4. Vấn đề gặp phải và cách xử lý</h3>
+<ul>
+<li><strong>Python 3.14/Java 25 mặc định:</strong> chưa tương thích ổn định; chuyển sang Python 3.13 và Java 17.</li>
+<li><strong>Đường dẫn project có dấu cách:</strong> dùng short path 8.3 cho <code>PYSPARK_PYTHON</code>/<code>SPARK_HOME</code>.</li>
+<li><strong>Thiếu winutils:</strong> thêm <code>tools/hadoop</code> và <code>HADOOP_HOME</code>.</li>
+<li><strong>Worker timeout:</strong> bật <code>spark.python.worker.reuse</code> và tăng timeout 120 s.</li>
+<li><strong>Temp shuffle lỗi:</strong> chuyển <code>spark.local.dir</code> ra ngoài OneDrive; lỗi smoke đầu tiên được ghi nhận và retry.</li>
+<li><strong>Benchmark root summary bị ghi đè:</strong> dùng <code>combined_summary.json</code> và summary theo session.</li>
+<li><strong>Generation 500k outlier:</strong> giữ nguyên, phân tích là I/O; không loại bỏ.</li>
+</ul>
+<h3>8.5. Hướng cải tiến</h3>
+<ul>
+<li>Chạy benchmark nhiều repeat hơn, đặc biệt 1M, để có khoảng tin cậy.</li>
+<li>Đo CPU/RSS bằng công cụ phù hợp.</li>
+<li>Chạy trên cluster hoặc Spark standalone để đánh giá scaling ngang.</li>
+<li>Dùng Delta Lake/Iceberg cho ACID, time travel và schema evolution.</li>
+<li>Thêm orchestration (Airflow) và CI.</li>
+<li>Thêm dashboard/API nếu mở rộng phạm vi.</li>
+<li>Thêm kiểm thử dữ liệu trễ (late-arriving) và thay đổi schema.</li>
+<li>Tự động hóa kiểm tra quarantine theo lý do và ngưỡng.</li>
+</ul>
+<h3>8.6. Kết chương</h3>
+<p>Chương này đã thảo luận điểm mạnh, hạn chế, bài học, vấn đề và hướng cải tiến. Chương 9 kết luận.</p>
+<hr>
+<h2 class="chapter">CHƯƠNG 9. KẾT LUẬN</h2>
+<h3>9.1. Mức độ đạt mục tiêu</h3>
+<h4>Bảng 9.1. Đối chiếu mục tiêu và kết quả</h4>
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Kết quả</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline batch end-to-end</td>
+<td>Raw → clean → join → aggregate → Parquet → verify</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Schema tường minh, quarantine</td>
+<td><code>StringType</code>, <code>_corrupt_record</code>, quarantine theo lý do</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>FK, dedup, doanh thu</td>
+<td><code>left_anti</code>/<code>left_semi</code>, dedup theo <code>ingested_at</code>, quy tắc trạng thái</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Parquet + partition</td>
+<td>Fact partition <code>order_month</code>, Snappy</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Báo cáo chất lượng/đối soát</td>
+<td>Quality/verification/manifest, 15/15 check</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Kiểm thử</td>
+<td>30/30 PASS</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Benchmark 100k/500k/1M</td>
+<td>6/6 run chính PASS</td>
+<td>Đạt một phần (1M một repeat, local)</td>
+</tr>
+<tr>
+<td>Báo cáo và minh chứng</td>
+<td>Báo cáo Markdown, log, JSON, CSV, PNG</td>
+<td>Đạt</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2. Kết quả chính</h3>
+<ul>
+<li>Pipeline xử lý thành công 100k, 500k và 1M đơn trên máy local 8 CPU/32 GB.</li>
+<li>Thời gian pipeline median: 45,3 s (100k), 102,0 s (500k), 169,3 s (1M; một lần đo).</li>
+<li>Throughput median: 2.208,8; 4.988,6; 5.905,3 đơn/s.</li>
+<li>Fact rows: 231.443; 1.158.776; 2.311.446.</li>
+<li>Reject ratio: 7,30–7,44%, dưới ngưỡng 20%.</li>
+<li>15/15 check PASS ở mọi run chính.</li>
+<li>30/30 test PASS, full suite 387,38 s.</li>
+</ul>
+<h3>9.3. Khả năng tích hợp giai đoạn sau</h3>
+<p>Các bảng Parquet có schema rõ, fact phân vùng theo tháng và có các KPI daily/monthly. Giai đoạn Analytics/Presentation có thể đọc trực tiếp để làm dashboard hoặc báo cáo. Tuy nhiên, đồ án không triển khai dashboard/API; việc tích hợp cần thêm tầng serving và kiểm soát quyền truy cập.</p>
+<h3>9.4. Kết luận</h3>
+<p>Đồ án đã xây dựng được một quy trình xử lý dữ liệu thương mại điện tử có kiểm soát chất lượng, có đối soát và có bằng chứng hiệu năng thực tế. Kết quả đáp ứng mục tiêu học tập về xử lý dữ liệu lớn với Spark, đồng thời nêu rõ giới hạn của môi trường local và dữ liệu mô phỏng. Các hướng cải tiến ở Chương 8 có thể được triển khai nếu mở rộng đồ án.</p>
+<hr>
+<h2 class="chapter">TÀI LIỆU THAM KHẢO</h2>
+<p>[1] Apache Software Foundation. <em>Apache Spark Documentation</em>. https://spark.apache.org/docs/latest/ (truy cập 18/11/2026).</p>
+<p>[2] Apache Software Foundation. <em>PySpark Documentation</em>. https://spark.apache.org/docs/latest/api/python/ (truy cập 18/11/2026).</p>
+<p>[3] Apache Software Foundation. <em>Spark SQL, DataFrames and Datasets Guide</em>. https://spark.apache.org/docs/latest/sql-programming-guide.html (truy cập 18/11/2026).</p>
+<p>[4] Apache Software Foundation. <em>Apache Parquet Documentation</em>. https://parquet.apache.org/docs/ (truy cập 18/11/2026).</p>
+<p>[5] Python Software Foundation. <em>Python 3.13 Documentation</em>. https://docs.python.org/3.13/ (truy cập 18/11/2026).</p>
+<p>[6] Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., Stoica, I. “Apache Spark: A Unified Engine for Big Data Processing.” <em>Communications of the ACM</em>, 59(11), 56–65, 2016. https://doi.org/10.1145/2934664.</p>
+<p>[7] Kleppmann, M. <em>Designing Data-Intensive Applications</em>. O’Reilly Media, 2017.</p>
+<p>[8] pytest Development Team. <em>pytest Documentation</em>. https://docs.pytest.org/ (truy cập 18/11/2026).</p>
+<p>[9] cdarlint. <em>winutils: Hadoop 3.3.6 Windows binaries</em>. https://github.com/cdarlint/winutils (truy cập 18/11/2026).</p>
+<hr>
+<h2 class="chapter">PHỤ LỤC A. HƯỚNG DẪN TÁI LẬP</h2>
+<h3>A.1. Yêu cầu</h3>
+<ul>
+<li>Windows 11, PowerShell 5.1.</li>
+<li>Python 3.13 (không dùng 3.14 mặc định).</li>
+<li>Java 17 hoặc 21.</li>
+<li>Dung lượng trống tối thiểu 2 GB cho mỗi run; khuyến nghị 10 GB cho benchmark đầy đủ.</li>
+<li><code>tools/hadoop/bin/winutils.exe</code> và <code>hadoop.dll</code> (Hadoop 3.3.6) nếu chạy trên Windows.</li>
+</ul>
+<h3>A.2. Cài đặt</h3>
+<pre><code class="language-powershell">py -3.13 -m venv .venv
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pip install --upgrade pip
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pip install -r requirements.txt
+</code></pre>
+<h3>A.3. Smoke test</h3>
+<pre><code class="language-powershell">&amp; &quot;.\.venv\Scripts\python.exe&quot; &quot;scripts\smoke_test.py&quot;
+</code></pre>
+<p>Kỳ vọng: <code>SMOKE TEST PASS</code>, Spark 4.3.0, Java 17.0.12, <code>Parquet read: rows=3, amount_sum=60.75</code>.</p>
+<h3>A.4. Sinh dữ liệu và chạy pipeline</h3>
+<pre><code class="language-powershell">&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.generator --orders 2000 --overwrite
+
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.pipeline `
+  --input &quot;data\raw&quot; `
+  --data-dir &quot;data&quot; `
+  --shuffle-partitions 16 `
+  --driver-memory &quot;4g&quot; `
+  --run-id &quot;small-2000&quot;
+</code></pre>
+<h3>A.5. Kiểm thử</h3>
+<pre><code class="language-powershell">&amp; &quot;.\.venv\Scripts\python.exe&quot; -m pytest -q
+</code></pre>
+<h3>A.6. Benchmark</h3>
+<pre><code class="language-powershell">&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.benchmark `
+  --scales 100000,100000,100000 --repeats 1 --shuffle-partitions 8,16,32 `
+  --session-id partitions-100k --output-dir outputs\benchmark --continue-on-failure
+
+&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.benchmark `
+  --scales 100000 --repeats 3 --shuffle-partitions 16 `
+  --session-id main-100k --output-dir outputs\benchmark --continue-on-failure
+</code></pre>
+<h3>A.7. Vẽ biểu đồ</h3>
+<pre><code class="language-powershell">&amp; &quot;.\.venv\Scripts\python.exe&quot; -m ecom_pipeline.charts `
+  --summary outputs\benchmark\runs\main-100k\benchmark_summary.json `
+            outputs\benchmark\runs\main-500k\benchmark_summary.json `
+            outputs\benchmark\runs\main-1m\benchmark_summary.json `
+  --output-dir outputs\figures `
+  --save-merged outputs\benchmark\combined_summary.json
+</code></pre>
+<h3>A.8. Kết quả cần kiểm tra</h3>
+<ul>
+<li><code>data/quality/quality_report.json</code>: quality gate, reject ratio.</li>
+<li><code>data/quality/verification_report.json</code>: 15 check.</li>
+<li><code>data/processed/fact_order_lines</code>: Parquet có partition <code>order_month</code>.</li>
+<li><code>data/analytics/daily_sales</code>, <code>monthly_category_sales</code>.</li>
+<li><code>data/quarantine</code>: bản ghi lỗi.</li>
+<li><code>outputs/logs/</code>: log chạy.</li>
+<li><code>outputs/benchmark/</code>: summary/CSV/JSON.</li>
+<li><code>outputs/figures/</code>: PNG.</li>
+</ul>
+<hr>
+<h2 class="chapter">PHỤ LỤC B. SCHEMA DỮ LIỆU NGUỒN</h2>
+<h3>B.1. Customers (CSV)</h3>
+<pre><code class="language-text">customer_id,full_name,email,city,country,signup_date,segment,ingested_at
+</code></pre>
+<h3>B.2. Products (CSV)</h3>
+<pre><code class="language-text">product_id,product_name,category,brand,unit_price,active,ingested_at
+</code></pre>
+<h3>B.3. Orders (JSON Lines)</h3>
+<pre><code class="language-json">{&quot;order_id&quot;:&quot;...&quot;,&quot;customer_id&quot;:&quot;...&quot;,&quot;order_ts&quot;:&quot;...&quot;,&quot;status&quot;:&quot;...&quot;,&quot;payment_method&quot;:&quot;...&quot;,&quot;channel&quot;:&quot;...&quot;,&quot;shipping_city&quot;:&quot;...&quot;,&quot;currency&quot;:&quot;VND&quot;,&quot;ingested_at&quot;:&quot;...&quot;}
+</code></pre>
+<h3>B.4. Order items (CSV)</h3>
+<pre><code class="language-text">item_id,order_id,product_id,quantity,unit_price,discount_pct,ingested_at
+</code></pre>
+<p>Raw schema dùng <code>StringType</code> cho mọi trường và thêm <code>_corrupt_record</code>. Sau làm sạch, kiểu dữ liệu được chuẩn hóa như Bảng 3.1–3.4.</p>
+<hr>
+<h2 class="chapter">PHỤ LỤC C. DATA CONTRACT VÀ VÍ DỤ ĐẦU RA</h2>
+<h3>C.1. Fact <code>fact_order_lines</code></h3>
+<p>Các cột khi đọc từ Parquet:</p>
+<pre><code class="language-text">item_id, order_id, customer_id, product_id, order_ts, order_date, status,
+payment_method, channel, shipping_city, currency, customer_city, customer_country,
+customer_segment, product_name, category, brand, quantity, unit_price,
+discount_pct, gross_amount, discount_amount, net_amount, is_revenue_sale,
+ingested_at, order_month
+</code></pre>
+<p><code>order_month</code> là cột partition, xuất hiện cuối khi đọc Parquet.</p>
+<h3>C.2. Daily <code>daily_sales</code></h3>
+<pre><code class="language-text">order_date, total_orders, units_sold, gross_revenue, discount_amount,
+net_revenue, avg_order_value
+</code></pre>
+<h3>C.3. Monthly <code>monthly_category_sales</code></h3>
+<pre><code class="language-text">order_month, category, total_orders, units_sold, gross_revenue,
+discount_amount, net_revenue
+</code></pre>
+<h3>C.4. Quarantine</h3>
+<pre><code class="language-text">table, reject_reason, record_key, raw_record, rejected_at
+</code></pre>
+<h3>C.5. Ví dụ JSON</h3>
+<p>Fact:</p>
+<pre><code class="language-json">{
+  &quot;item_id&quot;: &quot;ITM000000000001&quot;,
+  &quot;order_id&quot;: &quot;ORD0000000001&quot;,
+  &quot;customer_id&quot;: &quot;CUS00000048&quot;,
+  &quot;product_id&quot;: &quot;PRD00000049&quot;,
+  &quot;order_ts&quot;: &quot;2024-11-23 11:42:24&quot;,
+  &quot;order_date&quot;: &quot;2024-11-23&quot;,
+  &quot;order_month&quot;: &quot;2024-11&quot;,
+  &quot;status&quot;: &quot;SHIPPED&quot;,
+  &quot;quantity&quot;: 1,
+  &quot;unit_price&quot;: 1747158.57,
+  &quot;discount_pct&quot;: 0.2000,
+  &quot;gross_amount&quot;: 1747158.57,
+  &quot;discount_amount&quot;: 349431.71,
+  &quot;net_amount&quot;: 1397726.86,
+  &quot;is_revenue_sale&quot;: true
+}
+</code></pre>
+<p>Daily:</p>
+<pre><code class="language-json">{&quot;order_date&quot;:&quot;2023-01-02&quot;,&quot;total_orders&quot;:4,&quot;units_sold&quot;:36,&quot;gross_revenue&quot;:300846256.20,&quot;discount_amount&quot;:60679058.86,&quot;net_revenue&quot;:240167197.34,&quot;avg_order_value&quot;:60041799.34}
+</code></pre>
+<p>Monthly:</p>
+<pre><code class="language-json">{&quot;order_month&quot;:&quot;2023-01&quot;,&quot;category&quot;:&quot;Beauty&quot;,&quot;total_orders&quot;:12,&quot;units_sold&quot;:36,&quot;gross_revenue&quot;:39443914.76,&quot;discount_amount&quot;:3528598.89,&quot;net_revenue&quot;:35915315.87}
+</code></pre>
+<hr>
+<h2 class="chapter">PHỤ LỤC D. KHAI BÁO SỬ DỤNG CÔNG CỤ AI</h2>
+<h3>D.1. Công cụ</h3>
+<p>Công cụ AI hỗ trợ lập trình/soạn thảo: ChatGPT; OpenCode (DeepSeek V4.1 Flash Free) phiên bản 1.19.4 — được sử dụng trong quá trình thực hiện đồ án.</p>
+<h3>D.2. Mục đích</h3>
+<ul>
+<li>Hỗ trợ cấu trúc mã nguồn, gợi ý cách xử lý lỗi và viết kiểm thử.</li>
+<li>Hỗ trợ soạn thảo tài liệu kỹ thuật, checklist và báo cáo.</li>
+<li>Hỗ trợ rà soát lỗi chính tả, tính nhất quán số liệu và liên kết tài liệu.</li>
+</ul>
+<h3>D.3. Phạm vi và kiểm chứng</h3>
+<ul>
+<li>Mã nguồn được chạy thật trong môi trường local; kết quả test/benchmark lấy từ log và artifact thực tế.</li>
+<li>Không sử dụng AI để tạo số liệu, log, ảnh chụp hoặc kết quả benchmark giả.</li>
+<li>Số liệu trong báo cáo được đối chiếu với <code>combined_summary.json</code>, <code>run_result.json</code>, <code>quality_report.json</code>, <code>verification_report.json</code> và log.</li>
+<li>Sinh viên cần đọc, chạy lại và giải thích được các phần có sự hỗ trợ của AI trước khi nộp.</li>
+</ul>
+<h3>D.4. Trách nhiệm</h3>
+<p>Báo cáo và sản phẩm là trách nhiệm học thuật của sinh viên. AI không thay thế việc hiểu bài, kiểm chứng kết quả và bảo vệ nội dung trước giảng viên.</p>
+<hr>
+<h2 class="chapter">PHỤ LỤC E. BẢNG PHÂN CÔNG VÀ ĐÓNG GÓP</h2>
+<h3>E.1. Bảng phân công</h3>
+<table>
+<thead>
+<tr>
+<th>Thành viên</th>
+<th>MSSV</th>
+<th>Vai trò</th>
+<th>Đóng góp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chiêu Bảo Khang</td>
+<td>3123411139</td>
+<td>Thành viên duy nhất</td>
+<td>Thiết kế kiến trúc; cài đặt generator/pipeline; viết test; chạy benchmark; viết báo cáo; chuẩn bị minh chứng</td>
+</tr>
+</tbody>
+</table>
+<h3>E.2. Đóng góp theo giai đoạn</h3>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Nội dung</th>
+<th>Sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Khảo sát yêu cầu, chọn phạm vi, thiết kế dữ liệu</td>
+<td><code>docs/requirements-mapping.md</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cài đặt generator và môi trường Spark</td>
+<td><code>ecom_pipeline/generator.py</code>, smoke test</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cài đặt cleaning, join, aggregate, verification</td>
+<td><code>ecom_pipeline/*.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kiểm thử và benchmark 100k/500k/1M</td>
+<td><code>tests/</code>, <code>outputs/benchmark/</code>, <code>outputs/figures/</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Viết báo cáo, checklist, minh chứng</td>
+<td><code>docs/report.md</code>, <code>docs/report-checklist.md</code>, <code>docs/evidence/</code></td>
+</tr>
+</tbody>
+</table>
+<h3>E.3. Ghi chú</h3>
+<p>Đây là đồ án cá nhân với 01 thành viên. Nếu nhà trường yêu cầu mẫu bảng khác, sinh viên điền lại thông tin cá nhân và giữ nguyên nội dung đóng góp thực tế.</p>
+<hr>
+<p><em>Hết báo cáo.</em></p>
+</body>
+</html>
